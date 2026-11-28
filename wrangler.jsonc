@@ -17,6 +17,9 @@
 			"/de", "/de/", "/de/support", "/de/support/", "/de/privacy", "/de/privacy/", "/de/impressum", "/de/impressum/"
 		]
 	},
+	// workers.dev stays on so PRs get preview URLs (.github/workflows/preview.yml).
+	"workers_dev": true,
+	"preview_urls": true,
 	"observability": {
     "enabled": true
   }

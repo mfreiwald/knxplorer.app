@@ -2,6 +2,15 @@
 
 Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, iPad and Mac. Astro (static) on Cloudflare Workers.
 
+> **Merging to `main` deploys to production** (`.github/workflows/deploy.yml`). Every PR gets a preview URL as a comment (`.github/workflows/preview.yml`).
+
+## Deploy
+
+- **Production:** push/merge to `main` → test, build, `wrangler deploy`, smoke test against https://knxplorer.app (`scripts/smoke.sh`). Manual re-run: Actions → Deploy → Run workflow.
+- **Preview:** each PR → `wrangler versions upload --preview-alias pr-<n>` → `https://pr-<n>-knxplorer-app.<subdomain>.workers.dev`, smoke-tested, URL commented on the PR. The live site is untouched.
+- **Secrets** (repo → Settings → Secrets → Actions): `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`. Same names as getskydeck.app.
+- **Local:** `npx wrangler login`, then `npm run build && npx wrangler deploy`.
+
 ## Commands
 
 | Command           | Action                                  |
@@ -9,7 +18,7 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 | `npm install`     | Install dependencies                    |
 | `npm run dev`     | Dev server at `localhost:4321`          |
 | `npm run build`   | Build to `./dist/`                      |
-| `npm run preview` | Preview the build                       |
+| `npx wrangler dev` | Run the built Worker locally (incl. language redirect) |
 | `npm test`        | Unit tests (language negotiation)       |
 
 ## Structure
