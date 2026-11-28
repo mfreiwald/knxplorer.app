@@ -1,0 +1,221 @@
+---
+// Illustrative group monitor (HTML/CSS, not a screenshot). Rows slide in on load.
+import type { Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+const { lang, label } = Astro.props;
+const de = lang === 'de';
+
+const rows = [
+  { t: '09:41:02', src: '1.1.12', ga: '1/1/3', name: de ? 'Wohnzimmer Decke' : 'Living room ceiling', room: de ? 'Wohnzimmer' : 'Living room', val: de ? 'Ein' : 'On', kind: 'on' },
+  { t: '09:41:02', src: '1.1.12', ga: '1/2/3', name: de ? 'Wohnzimmer Dimmwert' : 'Living room dim', room: de ? 'Wohnzimmer' : 'Living room', val: '68 %', kind: 'num' },
+  { t: '09:41:03', src: '1.1.30', ga: '3/1/12', name: de ? 'Küche Temperatur' : 'Kitchen temperature', room: de ? 'Küche' : 'Kitchen', val: de ? '21,4 °C' : '21.4 °C', kind: 'num' },
+  { t: '09:41:05', src: '1.1.21', ga: '2/1/7', name: de ? 'Jalousie Süd Position' : 'Blind south position', room: de ? 'Essen' : 'Dining', val: '40 %', kind: 'num' },
+  { t: '09:41:06', src: '1.1.40', ga: '4/0/1', name: de ? 'Wetterstation Wind' : 'Weather station wind', room: de ? 'Außen' : 'Outside', val: de ? '3,2 m/s' : '3.2 m/s', kind: 'num' },
+  { t: '09:41:07', src: '1.1.12', ga: '1/1/9', name: de ? 'Flur Licht' : 'Hallway light', room: de ? 'Flur' : 'Hallway', val: de ? 'Aus' : 'Off', kind: 'off' },
+];
+---
+
+<figure class="device" role="img" aria-label={label}>
+  <div class="screen">
+    <div class="top">
+      <span class="title">{de ? 'Gruppenmonitor' : 'Group monitor'}</span>
+      <span class="status"><i></i>{de ? 'Live' : 'Live'}</span>
+    </div>
+    <div class="gw">KNX IP Router · 192.168.1.20</div>
+    <ol class="rows">
+      {
+        rows
+          .slice()
+          .reverse()
+          .map((r, i) => (
+            <li style={`--i:${rows.length - 1 - i}`}>
+              <div class="l1">
+                <span class="ga">{r.ga}</span>
+                <span class="name">{r.name}</span>
+                <span class:list={['val', r.kind]}>{r.val}</span>
+              </div>
+              <div class="l2">
+                <span>{r.t}</span>
+                <span>{r.src}</span>
+                <span>{r.room}</span>
+              </div>
+            </li>
+          ))
+      }
+    </ol>
+  </div>
+</figure>
+
+<style>
+  .device {
+    margin: 0;
+    width: min(100%, 340px);
+    aspect-ratio: 9 / 16;
+    padding: 10px;
+    border-radius: 46px;
+    background: linear-gradient(160deg, #2a3350, #0d1226 60%);
+    box-shadow:
+      0 0 0 1.5px rgba(255, 255, 255, 0.14) inset,
+      0 40px 80px -30px rgba(2, 6, 20, 0.8),
+      0 0 0 1px rgba(0, 0, 0, 0.4);
+  }
+
+  .screen {
+    height: 100%;
+    border-radius: 37px;
+    background: var(--mon-bg);
+    color: var(--mon-ink);
+    padding: 22px 14px 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .top {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 6px 6px 0;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(19px, 6vw, 24px);
+    letter-spacing: -0.02em;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mon-live);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mon-live);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  .gw {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mon-ink-2);
+    padding: 2px 6px 12px;
+  }
+
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rows li {
+    background: #101a35;
+    border: 1px solid var(--mon-line);
+    border-radius: 14px;
+    padding: 9px 11px;
+    animation: slide 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.5s + var(--i) * 0.32s);
+  }
+
+  .rows li:first-child {
+    border-color: color-mix(in srgb, var(--mon-live) 55%, transparent);
+    animation:
+      slide 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both calc(0.5s + 5 * 0.32s),
+      flash 4s ease-in-out 3.5s infinite;
+  }
+
+  .l1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ga {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--mon-brand);
+    flex: none;
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .val {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1a2747;
+  }
+
+  .val.on {
+    background: color-mix(in srgb, var(--mon-live) 22%, transparent);
+    color: var(--mon-live);
+  }
+
+  .val.off {
+    color: var(--mon-ink-2);
+  }
+
+  .l2 {
+    display: flex;
+    gap: 10px;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--mon-ink-2);
+  }
+
+  .l2 span:last-child {
+    margin-left: auto;
+  }
+
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes flash {
+    0%, 70%, 100% { background: #101a35; }
+    80% { background: color-mix(in srgb, var(--mon-live) 16%, #101a35); }
+  }
+
+  @keyframes pulse {
+    50% { opacity: 0.35; }
+  }
+</style>

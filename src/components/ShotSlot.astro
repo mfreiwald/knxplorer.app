@@ -1,0 +1,76 @@
+---
+// Screenshot slot. Shows /shots/{lang}/{key}.png once `site.screenshotsAvailable` is true,
+// otherwise a marked placeholder (data-placeholder) so missing assets are easy to find.
+import { site, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  shotKey: string;
+  alt: string;
+  addr: string;
+  pending: string;
+}
+const { lang, shotKey, alt, addr, pending } = Astro.props;
+---
+
+{
+  site.screenshotsAvailable ? (
+    <img class="shot" src={`/shots/${lang}/${shotKey}.png`} alt={alt} loading="lazy" decoding="async" width="660" height="1434" />
+  ) : (
+    <div class="shot placeholder" data-placeholder={`screenshot:${lang}/${shotKey}`} role="img" aria-label={alt}>
+      <span class="addr">{addr}</span>
+      <span class="key">{shotKey}</span>
+      <span class="pending">{pending}</span>
+    </div>
+  )
+}
+
+<style>
+  .shot {
+    width: min(100%, 300px);
+    aspect-ratio: 660 / 1434;
+    height: auto;
+    border-radius: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .placeholder {
+    position: relative;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    text-align: center;
+    border: 2px dashed var(--line-strong);
+    background:
+      radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 60%),
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 50%, transparent) 14px 15px),
+      var(--bg-raised);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+  }
+
+  .addr {
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+
+  .key {
+    font-size: 12px;
+  }
+
+  .pending {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-sunken);
+  }
+</style>

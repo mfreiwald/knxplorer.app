@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/landing/Hero.astro';
+import Features from '../components/landing/Features.astro';
+import Plans from '../components/landing/Plans.astro';
+import Beta from '../components/landing/Beta.astro';
+import FaqList from '../components/FaqList.astro';
+import { path, t, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<Base lang={lang} route="home" title={d.meta.homeTitle} description={d.meta.homeDescription}>
+  <Hero lang={lang} />
+  <Features lang={lang} />
+  <Plans lang={lang} />
+
+  <section id="faq" class="wrap faq">
+    <header>
+      <p class="eyebrow">{d.faq.eyebrow}</p>
+      <h2>{d.faq.title}</h2>
+      <a class="more" href={path(lang, 'support')}>{d.faq.more} →</a>
+    </header>
+    <FaqList items={d.faq.items} />
+  </section>
+
+  <Beta lang={lang} />
+</Base>
+
+<style>
+  .faq {
+    padding-top: clamp(80px, 12vw, 140px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .faq header {
+    position: sticky;
+    top: 100px;
+  }
+
+  h2 {
+    font-size: clamp(34px, 5vw, 60px);
+    margin: 14px 0 20px;
+  }
+
+  .more {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 760px) {
+    .faq {
+      grid-template-columns: 1fr;
+    }
+    .faq header {
+      position: static;
+    }
+  }
+</style>

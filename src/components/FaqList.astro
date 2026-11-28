@@ -1,0 +1,94 @@
+---
+// Accordion list (native <details>, no JS). Answers may contain inline HTML.
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((it) => (
+      <details>
+        <summary>
+          <span set:html={it.q} />
+          <i aria-hidden="true" />
+        </summary>
+        <p set:html={it.a} />
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 2px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(18px, 2vw, 21px);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--brand);
+  }
+
+  i {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    transition: transform 0.25s ease, background-color 0.2s, border-color 0.2s;
+  }
+
+  i::before,
+  i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 11px;
+    height: 2px;
+    margin: -1px 0 0 -5.5px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  i::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] i {
+    transform: rotate(45deg);
+    background: var(--live);
+    border-color: var(--live);
+    color: #03170b;
+  }
+
+  details p {
+    padding: 0 48px 24px 2px;
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+</style>

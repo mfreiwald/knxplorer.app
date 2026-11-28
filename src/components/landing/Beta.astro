@@ -1,0 +1,112 @@
+---
+import { mailto, site, t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).beta;
+---
+
+<section id="beta" class="wrap">
+  <div class="beta">
+    <div class="term" aria-hidden="true">
+      <p><span class="t">09:41:07</span> <span class="o">→</span> <span class="ga">0/0/1</span> GroupValueWrite <span class="v">beta = 1</span></p>
+      <p><span class="t">09:41:07</span> <span class="i">←</span> <span class="ga">0/0/1</span> GroupValueResponse <span class="v">{lang === 'de' ? 'willkommen' : 'welcome'}</span><span class="caret"></span></p>
+    </div>
+    <p class="eyebrow">{d.eyebrow}</p>
+    <h2>{d.title}</h2>
+    <p class="text">{d.text}</p>
+    <div class="row">
+      <a class="btn btn-live" href={mailto(d.subject)}>{d.cta}</a>
+      <span class="or">{d.or} <a href={mailto(d.subject)}>{site.email}</a></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: clamp(80px, 12vw, 140px);
+  }
+
+  .beta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(32px, 6vw, 72px);
+    border-radius: clamp(28px, 4vw, var(--r-xl));
+    background:
+      radial-gradient(ellipse 50% 80% at 100% 0%, rgba(59, 209, 111, 0.18), transparent 60%),
+      var(--mon-bg);
+    color: var(--mon-ink);
+    border: 1px solid var(--mon-line);
+  }
+
+  .term {
+    font-family: var(--font-mono);
+    font-size: clamp(11px, 1.3vw, 13.5px);
+    color: var(--mon-ink-2);
+    margin-bottom: clamp(28px, 4vw, 44px);
+    display: grid;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .term p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .o { color: var(--mon-brand); }
+  .i { color: var(--mon-live); }
+  .ga { color: var(--mon-ink); }
+  .v { color: var(--mon-live); }
+
+  .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 4px;
+    vertical-align: -0.2em;
+    background: var(--mon-live);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .eyebrow {
+    color: var(--mon-ink-2);
+  }
+
+  h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    max-width: 17em;
+    margin: 14px 0 18px;
+  }
+
+  .text {
+    max-width: 36em;
+    color: var(--mon-ink-2);
+    font-size: clamp(17px, 1.6vw, 19px);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: 32px;
+  }
+
+  .or {
+    font-size: 15px;
+    color: var(--mon-ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .or a {
+    color: var(--mon-ink);
+  }
+</style>
