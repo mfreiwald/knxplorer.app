@@ -1,5 +1,6 @@
 ---
 import MonitorMock from '../MonitorMock.astro';
+import ShotSlot from '../ShotSlot.astro';
 import { appStoreUrl, site, t, type Lang } from '../../i18n/config';
 
 interface Props {
@@ -36,7 +37,13 @@ const d = t(lang).hero;
     </div>
 
     <div class="visual">
-      <MonitorMock lang={lang} label={d.mockLabel} />
+      {
+        site.screenshotsAvailable ? (
+          <ShotSlot lang={lang} scene="home" alt={d.shotAlt} eager class="hero-shot" />
+        ) : (
+          <MonitorMock lang={lang} label={d.mockLabel} />
+        )
+      }
     </div>
 
     <svg class="bus" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -253,7 +260,12 @@ const d = t(lang).hero;
     }
   }
 
+  .visual :global(.hero-shot) {
+    width: min(100%, 340px);
+  }
+
   @media (max-width: 520px) {
+    .visual :global(.hero-shot),
     .visual :global(.device) {
       width: min(100%, 300px);
     }

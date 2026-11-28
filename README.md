@@ -30,7 +30,7 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 ## Launch switches (`src/i18n/config.ts`)
 
 - `site.appStoreLive` — `true` shows the App Store button and the Smart App Banner (`app-id=1667641210`).
-- `site.screenshotsAvailable` — `true` loads `public/shots/{en,de}/{key}.png` (keys: `monitor`, `project-rooms`, `monitor-filter`, `ga-detail`, `send`, `busmonitor`) instead of the placeholders.
+- `site.screenshotsAvailable` — `true` loads real screenshots instead of the placeholders. Files come from `make shots-web` in the app repo: `public/shots/{en,de}/{scene}-{light,dark}.png`, bare iPhone screen (no device, no caption), 660 px wide, 1320×2868 aspect. Scenes: `home` (hero), `monitor`, `project-rooms`, `monitor-filter`, `ga-detail`, `send`, `busmonitor`. Each slot is a `<picture>`: the light page shows `-light`, the dark page `-dark`; the site draws the device frame in CSS (`src/components/ShotSlot.astro`).
 
 ## Placeholders
 

@@ -33,6 +33,7 @@ export const en = {
     ctaPlans: 'See plans',
     storeSoon: 'Coming soon to the App Store',
     storeBadge: 'Download on the App Store',
+    shotAlt: 'KNXplorer overview on iPhone: gateway, bus activity and key group addresses',
     mockLabel: 'Illustration of the KNXplorer group monitor',
   },
   features: {

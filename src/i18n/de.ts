@@ -35,6 +35,7 @@ export const de: typeof en = {
     ctaPlans: 'Pläne ansehen',
     storeSoon: 'Bald im App Store',
     storeBadge: 'Laden im App Store',
+    shotAlt: 'KNXplorer-Übersicht auf dem iPhone: Gateway, Busaktivität und wichtigste Gruppenadressen',
     mockLabel: 'Illustration des KNXplorer-Gruppenmonitors',
   },
   features: {

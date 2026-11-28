@@ -29,7 +29,7 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, '');
             <p class="body" set:html={f.text} />
           </div>
           <div class="media">
-            <ShotSlot lang={lang} shotKey={f.key} alt={strip(f.title)} addr={f.addr} pending={d.shotPending} />
+            <ShotSlot lang={lang} scene={f.key} alt={strip(f.title)} addr={f.addr} pending={d.shotPending} />
           </div>
         </li>
       ))
@@ -270,7 +270,7 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, '');
     .media {
       justify-content: flex-start;
     }
-    .media :global(.shot) {
+    .media :global(.frame) {
       width: min(68%, 240px);
     }
     dl div {
