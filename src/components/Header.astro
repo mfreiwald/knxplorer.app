@@ -1,6 +1,6 @@
 ---
 import AppIcon from './AppIcon.astro';
-import { locales, path, routes, t, type Lang, type RouteKey } from '../i18n/config';
+import { path, t, type Lang, type RouteKey } from '../i18n/config';
 
 interface Props {
   lang: Lang;
@@ -27,21 +27,6 @@ const anchor = (hash: string) => (route === 'home' ? hash : home + hash);
     </nav>
 
     <div class="actions">
-      <nav class="lang" aria-label={d.nav.langLabel}>
-        {
-          locales.map((l) => (
-            <a
-              href={routes[route][l]}
-              hreflang={l}
-              lang={l}
-              data-setlang={l}
-              aria-current={l === lang ? 'true' : undefined}
-            >
-              {l.toUpperCase()}
-            </a>
-          ))
-        }
-      </nav>
       <a class="btn btn-live cta" href={anchor('#beta')}>{d.nav.beta}</a>
     </div>
   </div>
@@ -103,30 +88,6 @@ const anchor = (hash: string) => (route === 'home' ? hash : home + hash);
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-
-  .lang {
-    display: flex;
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--bg-raised);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 500;
-  }
-
-  .lang a {
-    color: var(--ink-3);
-    text-decoration: none;
-    padding: 5px 10px;
-    border-radius: 999px;
-    line-height: 1;
-  }
-
-  .lang a[aria-current='true'] {
-    background: var(--ink);
-    color: var(--bg);
   }
 
   .cta {

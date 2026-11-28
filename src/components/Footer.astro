@@ -1,14 +1,13 @@
 ---
 import AppIcon from './AppIcon.astro';
-import { locales, path, routes, site, t, type Lang, type RouteKey } from '../i18n/config';
+import { path, site, t, type Lang, type RouteKey } from '../i18n/config';
 
 interface Props {
   lang: Lang;
   route: RouteKey;
 }
-const { lang, route } = Astro.props;
+const { lang } = Astro.props;
 const d = t(lang);
-const names: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
 ---
 
 <footer class="site-footer">
@@ -37,16 +36,6 @@ const names: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
       <a href={site.eula} rel="noopener">{d.footer.terms}</a>
     </nav>
 
-    <nav aria-label={d.nav.langLabel}>
-      <h2>{d.nav.langLabel}</h2>
-      {
-        locales.map((l) => (
-          <a href={routes[route][l]} hreflang={l} lang={l} data-setlang={l} aria-current={l === lang ? 'true' : undefined}>
-            {names[l]}
-          </a>
-        ))
-      }
-    </nav>
   </div>
 
   <div class="wrap fine">
@@ -94,7 +83,7 @@ const names: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
 
   .grid {
     display: grid;
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: 2fr repeat(2, 1fr);
     gap: 32px;
     padding-top: 56px;
     padding-bottom: 40px;
@@ -144,10 +133,6 @@ const names: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
 
   nav a:hover {
     color: var(--link);
-  }
-
-  nav a[aria-current='true'] {
-    font-weight: 600;
   }
 
   .fine {

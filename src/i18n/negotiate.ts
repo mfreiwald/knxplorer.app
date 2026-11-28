@@ -1,10 +1,8 @@
 // Server-side language negotiation for the Worker (no Astro imports — runs in the edge entrypoint and in tests).
-// Rule: redirect en pages to their German counterpart only if Accept-Language prefers German over English,
-// no `lang` cookie is set (manual choice wins), and the client is not a crawler.
-import { routes } from './routes.ts';
-
-export const LANG_COOKIE = 'lang';
-export const LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+// The page language follows the system, like light/dark: there is no manual switch.
+// German preferred in Accept-Language → German page; otherwise → English page. Crawlers are never redirected,
+// so both language URLs stay indexable (hreflang/x-default in the HTML).
+import { locales, routes, type Lang } from './routes.ts';
 
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i;
 
@@ -39,20 +37,13 @@ export function prefersGerman(header: string | null | undefined): boolean {
   return de.q > en.q || (de.q === en.q && de.pos < en.pos);
 }
 
-export function readCookie(header: string | null | undefined, name: string): string | undefined {
-  if (!header) return undefined;
-  for (const part of header.split(';')) {
-    const [k, ...v] = part.trim().split('=');
-    if (k === name) return decodeURIComponent(v.join('='));
-  }
-  return undefined;
-}
-
-/** German counterpart of an English page path, or undefined if the path is not an English page. */
-export function germanPathFor(pathname: string): string | undefined {
-  const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+/** Language + counterpart paths of a page path, or undefined if the path is not a page. */
+export function pageFor(pathname: string): { lang: Lang; paths: Record<Lang, string> } | undefined {
+  const trimmed = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   for (const r of Object.values(routes)) {
-    if (r.en === normalized) return r.de;
+    for (const lang of locales) {
+      if (r[lang] === trimmed) return { lang, paths: r };
+    }
   }
   return undefined;
 }
@@ -61,17 +52,23 @@ export interface RedirectInput {
   method: string;
   url: string;
   acceptLanguage?: string | null;
-  cookie?: string | null;
   userAgent?: string | null;
 }
 
+/** Language the visitor's system asks for. */
+export const systemLang = (acceptLanguage: string | null | undefined): Lang =>
+  prefersGerman(acceptLanguage) ? 'de' : 'en';
+
 /** Returns the absolute redirect target, or undefined if the request should be served as is. */
-export function languageRedirect({ method, url, acceptLanguage, cookie, userAgent }: RedirectInput): string | undefined {
+export function languageRedirect({ method, url, acceptLanguage, userAgent }: RedirectInput): string | undefined {
   if (method !== 'GET' && method !== 'HEAD') return undefined;
-  if (readCookie(cookie, LANG_COOKIE)) return undefined;
   if (userAgent && BOT_UA.test(userAgent)) return undefined;
+  // No header at all: not a regular browser (scripts, link checkers) — serve what was asked for.
+  if (!acceptLanguage || !acceptLanguage.trim()) return undefined;
   const u = new URL(url);
-  const target = germanPathFor(u.pathname);
-  if (!target || !prefersGerman(acceptLanguage)) return undefined;
-  return new URL(target + u.search, u).href;
+  const page = pageFor(u.pathname);
+  if (!page) return undefined;
+  const want = systemLang(acceptLanguage);
+  if (want === page.lang) return undefined;
+  return new URL(page.paths[want] + u.search, u).href;
 }

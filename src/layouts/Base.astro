@@ -67,16 +67,6 @@ const otherLocales = locales.filter((l) => l !== lang);
       <slot />
     </main>
     <Footer lang={lang} route={route} />
-    <script is:inline>
-      // Manual language choice wins over the Accept-Language redirect in src/worker.ts.
-      document.addEventListener('click', function (e) {
-        var a = e.target instanceof Element && e.target.closest('a[data-setlang]');
-        if (!a) return;
-        document.cookie =
-          'lang=' + a.getAttribute('data-setlang') + '; Path=/; Max-Age=31536000; SameSite=Lax' +
-          (location.protocol === 'https:' ? '; Secure' : '');
-      });
-    </script>
   </body>
 </html>
 

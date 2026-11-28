@@ -22,7 +22,6 @@ export const en = {
     support: 'Support',
     beta: 'Join the beta',
     menu: 'Menu',
-    langLabel: 'Language',
     skip: 'Skip to content',
   },
   hero: {
@@ -326,7 +325,7 @@ export const en = {
         body: [
           'knxplorer.app is hosted by Cloudflare, Inc. (Cloudflare Workers). When you visit the site, Cloudflare processes technically necessary data — IP address, date and time, requested page, browser and operating system — to deliver the site and protect it against attacks (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU–US Data Privacy Framework.',
           'The website uses no analytics and no tracking. Fonts are served from this domain; no third-party content is loaded.',
-          'To show you the right language, the site reads the language setting your browser sends (Accept-Language) and, if you prefer German, forwards you to the German version. This is not stored. If you pick a language with the language switch, the site sets one functional cookie, <code>lang</code>, containing only <code>en</code> or <code>de</code>, so your choice sticks. It expires after one year and is not used for anything else (§ 25(2) TDDDG).',
+          'The site is shown in the language your system asks for: it reads the language setting your browser sends (Accept-Language) and forwards you to the German or English version. Nothing is stored and no cookies are set.',
         ],
       },
       {
