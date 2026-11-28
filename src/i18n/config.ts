@@ -23,7 +23,7 @@ export const site = {
   /** Flip to true once the app is live: shows the store badge + Smart App Banner. */
   appStoreLive: false,
   /** Flip to true once `make shots-web` (app repo) filled public/shots/{en,de}/{scene}-{light,dark}.png. */
-  screenshotsAvailable: false,
+  screenshotsAvailable: true,
 } as const;
 
 export const appStoreUrl = (lang: Lang) =>
