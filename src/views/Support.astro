@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import { mailto, site, t, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.support;
+---
+
+<Base lang={lang} route="support" title={d.meta.supportTitle} description={d.meta.supportDescription}>
+  <PageHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+    <nav class="jump" aria-label={d.common.onThisPage}>
+      {s.groups.map((g) => <a href={`#${g.id}`} set:html={g.title} />)}
+      <a href="#contact">{d.footer.contact}</a>
+    </nav>
+  </PageHead>
+
+  <div class="wrap body">
+    <div class="groups">
+      {
+        s.groups.map((g) => (
+          <section id={g.id} class="group">
+            <h2 set:html={g.title} />
+            <FaqList items={g.items} />
+          </section>
+        ))
+      }
+    </div>
+
+    <aside id="contact" class="contact">
+      <h2>{s.contact.title}</h2>
+      <p>{s.contact.text}</p>
+      <ul>
+        {s.contact.checklist.map((c) => <li>{c}</li>)}
+      </ul>
+      <a class="btn btn-live" href={mailto(s.contact.subject)}>{s.contact.cta}</a>
+      <p class="mail"><a href={mailto(s.contact.subject)}>{site.email}</a></p>
+      <p class="small">{s.contact.response}</p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .jump a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .jump a:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    padding-top: clamp(48px, 7vw, 80px);
+  }
+
+  .groups {
+    display: grid;
+    gap: clamp(40px, 6vw, 64px);
+  }
+
+  .group h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    margin-bottom: 14px;
+  }
+
+  .contact {
+    position: sticky;
+    top: 100px;
+    padding: 28px;
+    border-radius: var(--r-lg);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 14px;
+  }
+
+  .contact h2 {
+    font-size: 26px;
+  }
+
+  .contact p {
+    color: var(--ink-2);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  li {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+  }
+
+  .contact .btn {
+    margin-top: 6px;
+  }
+
+  .mail {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .small {
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+    .contact {
+      position: static;
+    }
+  }
+</style>

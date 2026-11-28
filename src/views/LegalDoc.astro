@@ -1,0 +1,102 @@
+---
+// Renders privacy policy or legal notice from the dictionary.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { t, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  doc: 'privacy' | 'legal';
+}
+const { lang, doc } = Astro.props;
+const d = t(lang);
+const content = d[doc];
+const meta =
+  doc === 'privacy'
+    ? { title: d.meta.privacyTitle, description: d.meta.privacyDescription }
+    : { title: d.meta.legalTitle, description: d.meta.legalDescription };
+const lead = doc === 'privacy' ? d.privacy.updated : d.legal.note;
+const summary = doc === 'privacy' ? d.privacy.summary : undefined;
+const hasPlaceholders = content.sections.some((s) => s.body.some((b) => b.includes('data-placeholder')));
+---
+
+<Base lang={lang} route={doc} title={meta.title} description={meta.description}>
+  <PageHead eyebrow={content.eyebrow} title={content.title} intro={lead} />
+
+  <article class="wrap doc">
+    {hasPlaceholders && <p class="draft" role="note">{d.common.placeholderBanner}</p>}
+    {summary && <p class="summary" set:html={summary} />}
+    {
+      content.sections.map((s, i) => (
+        <section>
+          <h2>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            {s.h}
+          </h2>
+          {s.body.map((p) => (
+            <p set:html={p} />
+          ))}
+        </section>
+      ))
+    }
+  </article>
+</Base>
+
+<style>
+  .doc {
+    max-width: calc(780px + 2 * var(--gutter));
+    padding-top: clamp(40px, 6vw, 72px);
+    display: grid;
+    gap: 36px;
+  }
+
+  .draft {
+    padding: 12px 16px;
+    border-radius: var(--r-sm);
+    background: var(--ph-bg);
+    color: var(--ph-ink);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+  }
+
+  .summary {
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.55;
+    padding: 24px 28px;
+    border-radius: var(--r-lg);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--live);
+    box-shadow: var(--shadow);
+  }
+
+  section {
+    display: grid;
+    gap: 12px;
+  }
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: clamp(22px, 2.6vw, 28px);
+  }
+
+  .n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: 0;
+    flex: none;
+  }
+
+  p {
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  p :global(strong) {
+    color: var(--ink);
+  }
+</style>

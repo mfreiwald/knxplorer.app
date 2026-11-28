@@ -1,0 +1,78 @@
+---
+// Compact blue header slab for sub pages (support, privacy, legal).
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 set:html={title} />
+    {intro && <p class="intro" set:html={intro} />}
+    <slot />
+    <svg class="bus" viewBox="0 0 600 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <path d="M -20 70 H 380 V 40 L 440 8 L 500 40 V 70 H 620" />
+      <circle cx="560" cy="70" r="8" />
+    </svg>
+  </header>
+</div>
+
+<style>
+  .page-head {
+    position: relative;
+    margin-top: clamp(16px, 3vw, 28px);
+    padding: clamp(36px, 6vw, 64px) clamp(24px, 5vw, 64px) clamp(72px, 9vw, 104px);
+    border-radius: clamp(24px, 4vw, 36px);
+    color: #fff;
+    background:
+      radial-gradient(ellipse 60% 90% at 10% 0%, rgba(90, 162, 255, 0.35), transparent 60%),
+      linear-gradient(165deg, var(--hero-1), var(--hero-2) 55%, var(--hero-3));
+    overflow: hidden;
+  }
+
+  .eyebrow {
+    color: var(--ink-on-hero-2);
+  }
+
+  .eyebrow::before {
+    background: #3bd16f;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-top: 14px;
+  }
+
+  .intro {
+    margin-top: 16px;
+    max-width: 38em;
+    font-size: clamp(17px, 1.6vw, 19px);
+    color: var(--ink-on-hero-2);
+  }
+
+  .bus {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(60%, 600px);
+    height: auto;
+  }
+
+  .bus path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bus circle {
+    fill: #3bd16f;
+  }
+</style>
