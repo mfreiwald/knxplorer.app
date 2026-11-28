@@ -1,6 +1,8 @@
 // English copy. Strings may contain inline HTML (rendered via set:html). Shape is the source of truth for `Dict`.
 const mail = 'knxplorer@freiwald.dev';
-const ph = (s: string) => `<mark class="ph" data-placeholder>[${s}]</mark>`;
+import { provider as P } from './provider';
+
+const addr = `${P.name}<br />${P.street}<br />${P.city}<br />Germany`;
 
 export const en = {
   meta: {
@@ -271,7 +273,7 @@ export const en = {
       {
         h: 'Controller',
         body: [
-          `Michael Freiwald, ${ph('street and number')}, ${ph('postcode and city')}, Germany. Email: <a href="mailto:${mail}">${mail}</a>. See also the <a href="/legal">legal notice</a>.`,
+          `${P.name}, ${P.street}, ${P.city}, Germany. Email: <a href="mailto:${mail}">${mail}</a>. See also the <a href="/legal">legal notice</a>.`,
         ],
       },
       {
@@ -348,15 +350,19 @@ export const en = {
     sections: [
       {
         h: 'Provider',
-        body: [`Michael Freiwald<br />${ph('street and number')}<br />${ph('postcode and city')}<br />Germany`],
+        body: [addr],
       },
       {
         h: 'Contact',
-        body: [`Email: <a href="mailto:${mail}">${mail}</a><br />Phone: ${ph('phone number')}`],
+        body: [`Email: <a href="mailto:${mail}">${mail}</a><br />Phone: ${P.phone}`],
       },
       {
         h: 'VAT ID',
-        body: [`VAT identification number pursuant to § 27a UStG: ${ph('VAT ID, if any — otherwise remove this section')}`],
+        body: [`VAT identification number pursuant to § 27a UStG: ${P.vatId}`],
+      },
+      {
+        h: 'Responsible for content (§ 18 (2) MStV)',
+        body: [addr],
       },
       {
         h: 'Consumer dispute resolution',

@@ -46,7 +46,9 @@ Local check: `npm run build && npx wrangler dev --local`, then `curl -sI -H 'Acc
 
 ## Placeholders
 
-Impressum/legal notice and privacy controller address use `<mark class="ph" data-placeholder>`. Find them with `grep -rn "ph(" src/i18n`. Pages with placeholders show a draft banner automatically.
+Provider data (Impressum, privacy controller) lives in `src/i18n/provider.ts`, same as the SkyDeck imprint. If copy ever needs a placeholder again, use `<mark class="ph" data-placeholder>[…]</mark>`; legal pages containing one show a draft banner automatically.
+
+Prices in `src/i18n/{en,de}.ts` (`plans`) are not confirmed yet; check against App Store Connect before launch.
 
 ## Assets
 

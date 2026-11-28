@@ -1,8 +1,9 @@
 // Deutsche Texte. Strings dürfen Inline-HTML enthalten (set:html). Form muss en.ts entsprechen.
 import type { en } from './en';
+import { provider as P } from './provider';
 
 const mail = 'knxplorer@freiwald.dev';
-const ph = (s: string) => `<mark class="ph" data-placeholder>[${s}]</mark>`;
+const addr = `${P.name}<br />${P.street}<br />${P.city}<br />Deutschland`;
 
 export const de: typeof en = {
   meta: {
@@ -273,7 +274,7 @@ export const de: typeof en = {
       {
         h: 'Verantwortlicher',
         body: [
-          `Michael Freiwald, ${ph('Straße und Hausnummer')}, ${ph('PLZ und Ort')}, Deutschland. E-Mail: <a href="mailto:${mail}">${mail}</a>. Siehe auch das <a href="/de/impressum">Impressum</a>.`,
+          `${P.name}, ${P.street}, ${P.city}, Deutschland. E-Mail: <a href="mailto:${mail}">${mail}</a>. Siehe auch das <a href="/de/impressum">Impressum</a>.`,
         ],
       },
       {
@@ -350,15 +351,19 @@ export const de: typeof en = {
     sections: [
       {
         h: 'Anbieter',
-        body: [`Michael Freiwald<br />${ph('Straße und Hausnummer')}<br />${ph('PLZ und Ort')}<br />Deutschland`],
+        body: [addr],
       },
       {
         h: 'Kontakt',
-        body: [`E-Mail: <a href="mailto:${mail}">${mail}</a><br />Telefon: ${ph('Telefonnummer')}`],
+        body: [`E-Mail: <a href="mailto:${mail}">${mail}</a><br />Telefon: ${P.phone}`],
       },
       {
         h: 'Umsatzsteuer-ID',
-        body: [`Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${ph('USt-IdNr., falls vorhanden — sonst Abschnitt entfernen')}`],
+        body: [`Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${P.vatId}`],
+      },
+      {
+        h: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+        body: [addr],
       },
       {
         h: 'Verbraucherstreitbeilegung',
