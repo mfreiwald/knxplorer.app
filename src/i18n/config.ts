@@ -1,22 +1,15 @@
 import { en } from './en';
 import { de } from './de';
 
-export const locales = ['en', 'de'] as const;
-export type Lang = (typeof locales)[number];
+import { locales, routes, type Lang, type RouteKey } from './routes';
+
+export { locales, routes };
+export type { Lang, RouteKey };
 export const defaultLang: Lang = 'en';
 
 export type Dict = typeof en;
 const dicts: Record<Lang, Dict> = { en, de };
 export const t = (lang: Lang): Dict => dicts[lang];
-
-/** Route keys → path per locale. The app links to /privacy and /support — keep those stable. */
-export const routes = {
-  home: { en: '/', de: '/de/' },
-  support: { en: '/support', de: '/de/support' },
-  privacy: { en: '/privacy', de: '/de/privacy' },
-  legal: { en: '/legal', de: '/de/impressum' },
-} as const satisfies Record<string, Record<Lang, string>>;
-export type RouteKey = keyof typeof routes;
 
 export const path = (lang: Lang, route: RouteKey, hash = '') => routes[route][lang] + hash;
 

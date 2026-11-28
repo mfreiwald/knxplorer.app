@@ -6,7 +6,8 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://knxplorer.app',
-  adapter: cloudflare(),
+  // Custom entrypoint adds the Accept-Language redirect (src/worker.ts); pages stay static.
+  adapter: cloudflare({ workerEntryPoint: { path: 'src/worker.ts' } }),
   output: 'static',
   trailingSlash: 'ignore',
   i18n: {

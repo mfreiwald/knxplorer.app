@@ -10,12 +10,13 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 | `npm run dev`     | Dev server at `localhost:4321`          |
 | `npm run build`   | Build to `./dist/`                      |
 | `npm run preview` | Preview the build                       |
+| `npm test`        | Unit tests (language negotiation)       |
 
 ## Structure
 
 | Route (en)  | Route (de)       | Source                    |
 | :---------- | :--------------- | :------------------------ |
-| `/`         | `/de/`           | `src/views/Landing.astro` |
+| `/`         | `/de`            | `src/views/Landing.astro` |
 | `/support`  | `/de/support`    | `src/views/Support.astro` |
 | `/privacy`  | `/de/privacy`    | `src/views/LegalDoc.astro` |
 | `/legal`    | `/de/impressum`  | `src/views/LegalDoc.astro` |
@@ -26,6 +27,18 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 - Route map, hreflang and site constants: `src/i18n/config.ts`.
 - Light/dark follow `prefers-color-scheme` only (no toggle). Tokens: `src/styles/global.css`.
 - Fonts are self-hosted via Fontsource (no Google Fonts requests — GDPR).
+
+## Language redirect (Worker)
+
+`src/worker.ts` (adapter `workerEntryPoint`) sends a 302 from an English page to its German counterpart (route map in `src/i18n/routes.ts`) when `Accept-Language` prefers German over English (q-values, then order). Logic: `src/i18n/negotiate.ts`, tests: `npm test`.
+
+- No redirect if the `lang` cookie is set — the language switch sets it (`lang=en|de`, 1 year), so a manual choice always wins.
+- No redirect for crawlers (UA contains bot/crawl/spider/…), non-GET/HEAD, assets or `/de/*`.
+- Only `/`, `/support`, `/privacy`, `/legal` run through the Worker (`assets.run_worker_first` in `wrangler.jsonc`); responses carry `Vary: Accept-Language, Cookie`.
+- `assets.html_handling: drop-trailing-slash` serves `/x/index.html` at `/x`, matching canonical/hreflang URLs (German home is `/de`).
+- The static pages work without the Worker; the redirect is only an addition.
+
+Local check: `npm run build && npx wrangler dev --local`, then `curl -sI -H 'Accept-Language: de-DE,de;q=0.9,en;q=0.8' localhost:8787/`.
 
 ## Launch switches (`src/i18n/config.ts`)
 

@@ -327,7 +327,8 @@ export const de: typeof en = {
         h: 'Diese Website',
         body: [
           'knxplorer.app wird bei Cloudflare, Inc. (Cloudflare Workers) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten — IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem —, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert.',
-          'Die Website setzt keine Cookies und nutzt keine Analytics und kein Tracking. Schriften werden von dieser Domain ausgeliefert; es werden keine Inhalte Dritter geladen.',
+          'Die Website nutzt keine Analytics und kein Tracking. Schriften werden von dieser Domain ausgeliefert; es werden keine Inhalte Dritter geladen.',
+          'Um dir die passende Sprache zu zeigen, liest die Website die Spracheinstellung, die dein Browser mitschickt (Accept-Language), und leitet dich bei bevorzugtem Deutsch auf die deutsche Fassung. Gespeichert wird dabei nichts. Wählst du die Sprache selbst über den Sprachumschalter, setzt die Website ein funktionales Cookie <code>lang</code> mit dem Wert <code>en</code> oder <code>de</code>, damit deine Wahl bestehen bleibt. Es läuft nach einem Jahr ab und dient keinem anderen Zweck (§ 25 Abs. 2 TDDDG).',
         ],
       },
       {

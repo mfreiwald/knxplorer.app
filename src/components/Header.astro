@@ -34,6 +34,7 @@ const anchor = (hash: string) => (route === 'home' ? hash : home + hash);
               href={routes[route][l]}
               hreflang={l}
               lang={l}
+              data-setlang={l}
               aria-current={l === lang ? 'true' : undefined}
             >
               {l.toUpperCase()}
