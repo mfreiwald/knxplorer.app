@@ -1,43 +1,42 @@
-# Astro Starter Kit: Minimal
+# knxplorer.app
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, iPad and Mac. Astro (static) on Cloudflare Workers.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm install`     | Install dependencies                    |
+| `npm run dev`     | Dev server at `localhost:4321`          |
+| `npm run build`   | Build to `./dist/`                      |
+| `npm run preview` | Preview the build                       |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Route (en)  | Route (de)       | Source                    |
+| :---------- | :--------------- | :------------------------ |
+| `/`         | `/de/`           | `src/views/Landing.astro` |
+| `/support`  | `/de/support`    | `src/views/Support.astro` |
+| `/privacy`  | `/de/privacy`    | `src/views/LegalDoc.astro` |
+| `/legal`    | `/de/impressum`  | `src/views/LegalDoc.astro` |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- **The app links to `/privacy` and `/support`** — keep those paths stable.
+- `src/pages/**` are one-line wrappers; layout lives in `src/views` + `src/components`.
+- **All copy** lives in `src/i18n/en.ts` and `src/i18n/de.ts` (same shape; `de` is typed against `en`). Strings may contain inline HTML.
+- Route map, hreflang and site constants: `src/i18n/config.ts`.
+- Light/dark follow `prefers-color-scheme` only (no toggle). Tokens: `src/styles/global.css`.
+- Fonts are self-hosted via Fontsource (no Google Fonts requests — GDPR).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Launch switches (`src/i18n/config.ts`)
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `site.appStoreLive` — `true` shows the App Store button and the Smart App Banner (`app-id=1667641210`).
+- `site.screenshotsAvailable` — `true` loads `public/shots/{en,de}/{key}.png` (keys: `monitor`, `project-rooms`, `monitor-filter`, `ga-detail`, `send`, `busmonitor`) instead of the placeholders.
 
-## 🧞 Commands
+## Placeholders
 
-All commands are run from the root of the project, from a terminal:
+Impressum/legal notice and privacy controller address use `<mark class="ph" data-placeholder>`. Find them with `grep -rn "ph(" src/i18n`. Pages with placeholders show a draft banner automatically.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Assets
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — from `KNXplorer/marketing/icon/final/icon-light.svg`.
+- `public/og-{en,de}.png` — 1200×630 Open Graph images.
