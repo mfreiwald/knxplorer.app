@@ -38,9 +38,19 @@ const anchor = (hash: string) => (route === 'home' ? hash : home + hash);
     top: 0;
     z-index: 50;
     background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+
+  /* Blur lives on a pseudo-element, not on the header itself: iOS 26 Safari tints the status bar
+     from the sticky header's background, but stops following light/dark switches when the header
+     has a backdrop-filter (the strip above it kept the old colour until a tab switch). */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     backdrop-filter: saturate(1.4) blur(14px);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
   }
 
   .bar {
