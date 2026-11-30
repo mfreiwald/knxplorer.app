@@ -1,0 +1,120 @@
+---
+import AppIcon from './AppIcon.astro';
+import { path, t, type Lang, type RouteKey } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+}
+const { lang, route } = Astro.props;
+const d = t(lang);
+const home = path(lang, 'home');
+const anchor = (hash: string) => (route === 'home' ? hash : home + hash);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={home} aria-label="KNXplorer">
+      <AppIcon size={32} uid="hdr" />
+      <span>KNXplorer</span>
+    </a>
+
+    <nav class="links" aria-label="Main">
+      <a href={anchor('#features')}>{d.nav.features}</a>
+      <a href={anchor('#plans')}>{d.nav.plans}</a>
+      <a href={anchor('#faq')}>{d.nav.faq}</a>
+      <a href={path(lang, 'support')} aria-current={route === 'support' ? 'page' : undefined}>{d.nav.support}</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-live cta" href={anchor('#beta')}>{d.nav.beta}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .links {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+  }
+
+  .links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 999px;
+  }
+
+  .links a:hover,
+  .links a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--bg-sunken);
+  }
+
+  .actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cta {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 860px) {
+    .links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .bar {
+      gap: 12px;
+    }
+    .brand span {
+      font-size: 17px;
+    }
+    .actions {
+      gap: 8px;
+    }
+    .cta {
+      padding: 0 13px;
+      font-size: 13.5px;
+    }
+  }
+</style>

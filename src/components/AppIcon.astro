@@ -1,0 +1,76 @@
+---
+// App icon (from KNXplorer/marketing/icon/final): house drawn by the bus line, green window, green telegram.
+// Light/dark variants switch via prefers-color-scheme. `uid` keeps gradient ids unique per page.
+interface Props {
+  size?: number;
+  uid: string;
+  class?: string;
+}
+const { size = 40, uid, class: cls } = Astro.props;
+const id = (n: string) => `${n}-${uid}`;
+---
+
+<span class:list={['app-icon', cls]} style={`--s:${size}px`}>
+  <svg viewBox="0 0 1024 1024" width={size} height={size} aria-hidden="true">
+    <defs>
+      <linearGradient id={id('bg')} x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" class="s1" />
+        <stop offset="0.55" class="s2" />
+        <stop offset="1" class="s3" />
+      </linearGradient>
+      <radialGradient id={id('glow')} cx="0.5" cy="0.38" r="0.6">
+        <stop offset="0" stop-color="#5AA2FF" class="g0" />
+        <stop offset="1" stop-color="#5AA2FF" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={id('ink')} gradientUnits="userSpaceOnUse" x1="0" y1="268" x2="0" y2="782">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#BFD8FF" />
+      </linearGradient>
+    </defs>
+    <rect width="1024" height="1024" fill={`url(#${id('bg')})`} />
+    <rect width="1024" height="1024" fill={`url(#${id('glow')})`} />
+    <path
+      d="M -60 740 H 292 V 470 L 512 268 L 732 470 V 740 H 1084"
+      fill="none"
+      stroke={`url(#${id('ink')})`}
+      stroke-width="84"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <rect x="411" y="470" width="92" height="92" rx="22" fill="#FFFFFF33" />
+    <rect x="521" y="470" width="92" height="92" rx="22" fill="#3BD16F" />
+    <rect x="411" y="580" width="92" height="92" rx="22" fill="#FFFFFF33" />
+    <rect x="521" y="580" width="92" height="92" rx="22" fill="#FFFFFF33" />
+    <circle cx="892" cy="740" r="98" fill="none" stroke="#3BD16F" stroke-opacity="0.5" stroke-width="22" />
+    <circle cx="892" cy="740" r="58" fill="#3BD16F" />
+  </svg>
+</span>
+
+<style>
+  .app-icon {
+    display: inline-block;
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    border-radius: 22.5%;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 6px 18px -8px rgba(6, 15, 46, 0.55);
+  }
+  .s1 { stop-color: #1a4fb0; }
+  .s2 { stop-color: #0b2466; }
+  .s3 { stop-color: #060f2e; }
+  .g0 { stop-opacity: 0.45; }
+
+  @media (prefers-color-scheme: dark) {
+    .s1 { stop-color: #14161c; }
+    .s2 { stop-color: #0b0c10; }
+    .s3 { stop-color: #050608; }
+    .g0 { stop-opacity: 0.18; }
+    .app-icon {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 6px 18px -8px rgba(0, 0, 0, 0.8);
+    }
+  }
+</style>

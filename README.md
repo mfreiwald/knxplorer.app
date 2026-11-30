@@ -1,43 +1,68 @@
-# Astro Starter Kit: Minimal
+# knxplorer.app
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, iPad and Mac. Astro (static) on Cloudflare Workers.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> **Merging to `main` deploys to production** (`.github/workflows/deploy.yml`). Every PR gets a preview URL as a comment (`.github/workflows/preview.yml`).
 
-## 🚀 Project Structure
+## Deploy
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Production:** push/merge to `main` → test, build, `wrangler deploy`, smoke test against https://knxplorer.app (`scripts/smoke.sh`). Manual re-run: Actions → Deploy → Run workflow.
+- **Preview:** each PR → `wrangler versions upload --preview-alias pr-<n>` → `https://pr-<n>-knxplorer-app.<subdomain>.workers.dev`, smoke-tested, URL commented on the PR. The live site is untouched.
+- **Secrets** (repo → Settings → Secrets → Actions): `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`. Same names as getskydeck.app.
+- **Domains:** `knxplorer.app` and `www.knxplorer.app` are Custom Domains of the Worker (`wrangler.jsonc` → `routes`); `www` 301-redirects to the bare domain (`src/worker.ts`). Until launch the domain is still attached to the old Cloudflare Pages project `knxplorer-app` (coming-soon page): remove it there before the first production deploy, otherwise `wrangler deploy` fails on the existing DNS record.
+- **Local:** `npx wrangler login`, then `npm run build && npx wrangler deploy`.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Commands
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm install`     | Install dependencies                    |
+| `npm run dev`     | Dev server at `localhost:4321`          |
+| `npm run build`   | Build to `./dist/`                      |
+| `npx wrangler dev` | Run the built Worker locally (incl. language redirect) |
+| `npm test`        | Unit tests (language negotiation)       |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Structure
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Route (en)  | Route (de)       | Source                    |
+| :---------- | :--------------- | :------------------------ |
+| `/`         | `/de`            | `src/views/Landing.astro` |
+| `/support`  | `/de/support`    | `src/views/Support.astro` |
+| `/privacy`  | `/de/privacy`    | `src/views/LegalDoc.astro` |
+| `/legal`    | `/de/impressum`  | `src/views/LegalDoc.astro` |
 
-## 🧞 Commands
+- **The app links to `/privacy` and `/support`** — keep those paths stable.
+- `src/pages/**` are one-line wrappers; layout lives in `src/views` + `src/components`.
+- **All copy** lives in `src/i18n/en.ts` and `src/i18n/de.ts` (same shape; `de` is typed against `en`). Strings may contain inline HTML.
+- Route map, hreflang and site constants: `src/i18n/config.ts`.
+- Light/dark follow `prefers-color-scheme` only (no toggle). Tokens: `src/styles/global.css`.
+- Fonts are self-hosted via Fontsource (no Google Fonts requests — GDPR).
 
-All commands are run from the root of the project, from a terminal:
+## Language = system (Worker)
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Like light/dark, the page language follows the system — there is no language switch. `src/worker.ts` (adapter `workerEntryPoint`) reads `Accept-Language` and sends a 302 to the counterpart page (route map in `src/i18n/routes.ts`): German preferred over English (q-values, then order) → German page, otherwise → English page. Logic: `src/i18n/negotiate.ts`, tests: `npm test`.
 
-## 👀 Want to learn more?
+- No redirect for crawlers (UA contains bot/crawl/spider/…), requests without `Accept-Language`, non-GET/HEAD or assets — both language URLs stay indexable; hreflang/x-default are in the HTML.
+- Only page paths run through the Worker (`assets.run_worker_first` in `wrangler.jsonc`); responses carry `Vary: Accept-Language`.
+- `assets.html_handling: drop-trailing-slash` serves `/x/index.html` at `/x`, matching canonical/hreflang URLs (German home is `/de`).
+- The static pages work without the Worker; the redirect is only an addition.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Local check: `npm run build && npx wrangler dev --local`, then `curl -sI -H 'Accept-Language: de-DE,de;q=0.9,en;q=0.8' localhost:8787/` (→ 302 `/de`) and `curl -sI -H 'Accept-Language: en-US' localhost:8787/de` (→ 302 `/`).
+
+## Launch switches (`src/i18n/config.ts`)
+
+- `site.appStoreLive` — `true` shows the App Store button and the Smart App Banner (`app-id=1667641210`).
+- `site.screenshotsAvailable` — `true` loads real screenshots instead of the placeholders. Files come from `make shots-web` in the app repo: `public/shots/{en,de}/{scene}-{light,dark}.png`, bare iPhone screen (no device, no caption), 660 px wide, 1320×2868 aspect. Scenes: `home` (hero), `monitor`, `project-rooms`, `monitor-filter`, `ga-detail`, `send`, `busmonitor`. Each slot is a `<picture>`: the light page shows `-light`, the dark page `-dark`; the site draws the device frame in CSS (`src/components/ShotSlot.astro`).
+
+## Placeholders
+
+Provider data (Impressum, privacy controller) lives in `src/i18n/provider.ts`, same as the SkyDeck imprint. If copy ever needs a placeholder again, use `<mark class="ph" data-placeholder>[…]</mark>`; legal pages containing one show a draft banner automatically.
+
+Prices in `src/i18n/{en,de}.ts` (`plans`) must match App Store Connect.
+
+**Before PostHog ships (app or website):** update the privacy policy first. `privacy.summary`, `meta.privacyDescription` and the website section in `src/i18n/{en,de}.ts` still say "no analytics / no third-party SDKs". Add a PostHog section like getskydeck.app/privacy (what is collected, EU hosting, cookieless mode on the website).
+
+## Assets
+
+- `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — from `KNXplorer/marketing/icon/final/icon-light.svg`.
+- `public/og-{en,de}.png` — 1200×630 Open Graph images.

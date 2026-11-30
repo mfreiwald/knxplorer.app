@@ -1,0 +1,114 @@
+---
+// App screenshot in a CSS device frame. Light page → light screen, dark page → dark screen.
+// Files (from `make shots-web` in the app repo): public/shots/{lang}/{scene}-{light,dark}.png,
+// bare iPhone screen, 660 px wide, 1320×2868 aspect. Until `site.screenshotsAvailable` is true,
+// a marked placeholder (data-placeholder) is rendered with the same frame.
+import { site, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+  scene: string;
+  alt: string;
+  /** Placeholder label (e.g. physical address). */
+  addr?: string;
+  pending?: string;
+  /** Hero image: load eagerly. */
+  eager?: boolean;
+  class?: string;
+}
+const { lang, scene, alt, addr, pending, eager = false, class: cls } = Astro.props;
+const base = `/shots/${lang}/${scene}`;
+---
+
+<figure class:list={['frame', cls]}>
+  {
+    site.screenshotsAvailable ? (
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.png`} width="660" height="1434" />
+        <img
+          src={`${base}-light.png`}
+          alt={alt}
+          width="660"
+          height="1434"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+          decoding="async"
+        />
+      </picture>
+    ) : (
+      <div class="placeholder" data-placeholder={`screenshot:${base}-{light,dark}.png`} role="img" aria-label={alt}>
+        {addr && <span class="addr">{addr}</span>}
+        <span class="key">{scene}</span>
+        {pending && <span class="pending">{pending}</span>}
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .frame {
+    margin: 0;
+    width: min(100%, 300px);
+    padding: 9px;
+    border-radius: 46px;
+    background: linear-gradient(160deg, #2a3350, #0d1226 60%);
+    box-shadow:
+      0 0 0 1.5px rgba(255, 255, 255, 0.14) inset,
+      0 40px 70px -34px rgba(2, 6, 20, 0.55),
+      0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+
+  picture,
+  img,
+  .placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1320 / 2868;
+    border-radius: 38px;
+  }
+
+  img {
+    object-fit: cover;
+    background: var(--bg-sunken);
+  }
+
+  .placeholder {
+    position: relative;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 60%),
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px),
+      var(--bg-raised);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+  }
+
+  .addr {
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+
+  .key {
+    font-size: 12px;
+  }
+
+  .pending {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-sunken);
+  }
+</style>
