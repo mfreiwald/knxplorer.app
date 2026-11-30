@@ -90,7 +90,7 @@ export const en = {
       { label: 'iCloud sync', text: 'Projects and gateways follow you — in your private iCloud.' },
       { label: 'Siri &amp; Shortcuts', text: 'Read and switch group addresses from Shortcuts.' },
       { label: 'Widgets', text: 'Your key addresses on the Home Screen.' },
-      { label: 'No tracking', text: 'No analytics, no ads, no account.' },
+      { label: 'No account', text: 'No sign-up, no ads. Your projects stay with you.' },
     ],
     shotPending: 'Screenshot follows',
   },
@@ -132,8 +132,8 @@ export const en = {
         a: 'No. The monitor works right away and shows group addresses and values. With your <code>.knxproj</code> (Pro) you also get names, rooms and datapoint types.',
       },
       {
-        q: 'Is my data sent anywhere?',
-        a: 'No. KNXplorer only talks to your gateway on your local network. Projects sync through your own private iCloud, if you use it. There is no analytics and no server of ours.',
+        q: 'Where does my project data go?',
+        a: 'It stays on your device and, if you use it, in your private iCloud. KNXplorer only talks to your gateway on your local network; projects, group addresses and telegrams never go to a server of mine. Details in the <a href="/privacy">privacy policy</a>.',
       },
       {
         q: 'Does one subscription cover iPhone and Mac?',

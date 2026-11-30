@@ -91,7 +91,7 @@ export const de: typeof en = {
       { label: 'iCloud-Sync', text: 'Projekte und Gateways auf allen Geräten — in deinem privaten iCloud.' },
       { label: 'Siri &amp; Kurzbefehle', text: 'Gruppenadressen per Kurzbefehl lesen und schalten.' },
       { label: 'Widgets', text: 'Die wichtigsten Adressen auf dem Home-Bildschirm.' },
-      { label: 'Kein Tracking', text: 'Keine Analytics, keine Werbung, kein Account.' },
+      { label: 'Ohne Account', text: 'Keine Anmeldung, keine Werbung. Deine Projekte bleiben bei dir.' },
     ],
     shotPending: 'Screenshot folgt',
   },
@@ -133,8 +133,8 @@ export const de: typeof en = {
         a: 'Nein. Der Monitor funktioniert sofort und zeigt Gruppenadressen und Werte. Mit deiner <code>.knxproj</code> (Pro) kommen Namen, Räume und Datenpunkttypen dazu.',
       },
       {
-        q: 'Werden meine Daten irgendwohin geschickt?',
-        a: 'Nein. KNXplorer spricht nur mit deinem Gateway im lokalen Netzwerk. Projekte synchronisieren über dein eigenes privates iCloud, falls du es nutzt. Keine Analytics, kein eigener Server.',
+        q: 'Wo landen meine Projektdaten?',
+        a: 'Auf deinem Gerät und, falls du es nutzt, in deinem privaten iCloud. KNXplorer spricht nur mit deinem Gateway im lokalen Netzwerk; Projekte, Gruppenadressen und Telegramme gehen an keinen Server von mir. Details in der <a href="/de/privacy">Datenschutzerklärung</a>.',
       },
       {
         q: 'Gilt ein Abo für iPhone und Mac?',
