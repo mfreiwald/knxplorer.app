@@ -29,11 +29,21 @@ jobs:
       - run: scripts/check-build.sh
 
       # Uses the wrangler pinned in package-lock (same as a local `npx wrangler deploy`).
+      # Also attaches knxplorer.app + www as Custom Domains (wrangler.jsonc → routes).
       - name: Deploy to Cloudflare Workers
+        id: deploy
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: Hint on domain conflict
+        if: failure() && steps.deploy.outcome == 'failure'
+        run: |
+          echo "::error::Deploy failed. If the log mentions existing DNS records for knxplorer.app: the domain is still attached to the old Cloudflare Pages project. Remove it there (Pages → knxplorer-app → Custom domains), then re-run this workflow."
+
       - name: Smoke-test the live site
-        run: scripts/smoke.sh https://knxplorer.app
+        run: |
+          scripts/smoke.sh https://knxplorer.app
+          loc=$(curl -sS -o /dev/null -w '%{redirect_url}' https://www.knxplorer.app/support)
+          [ "$loc" = "https://knxplorer.app/support" ] || { echo "www redirect wrong: '$loc'"; exit 1; }

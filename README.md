@@ -9,6 +9,7 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 - **Production:** push/merge to `main` → test, build, `wrangler deploy`, smoke test against https://knxplorer.app (`scripts/smoke.sh`). Manual re-run: Actions → Deploy → Run workflow.
 - **Preview:** each PR → `wrangler versions upload --preview-alias pr-<n>` → `https://pr-<n>-knxplorer-app.<subdomain>.workers.dev`, smoke-tested, URL commented on the PR. The live site is untouched.
 - **Secrets** (repo → Settings → Secrets → Actions): `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`. Same names as getskydeck.app.
+- **Domains:** `knxplorer.app` and `www.knxplorer.app` are Custom Domains of the Worker (`wrangler.jsonc` → `routes`); `www` 301-redirects to the bare domain (`src/worker.ts`). Until launch the domain is still attached to the old Cloudflare Pages project `knxplorer-app` (coming-soon page): remove it there before the first production deploy, otherwise `wrangler deploy` fails on the existing DNS record.
 - **Local:** `npx wrangler login`, then `npm run build && npx wrangler deploy`.
 
 ## Commands

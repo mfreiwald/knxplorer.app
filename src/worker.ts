@@ -5,7 +5,7 @@
 import type { SSRManifest } from 'astro';
 import { App } from 'astro/app';
 import { handle } from '@astrojs/cloudflare/handler';
-import { languageRedirect, pageFor } from './i18n/negotiate.ts';
+import { canonicalHostRedirect, languageRedirect, pageFor } from './i18n/negotiate.ts';
 
 type Env = { ASSETS: { fetch: (req: Request | string) => Promise<Response> }; [key: string]: unknown };
 type Ctx = { waitUntil: (p: Promise<unknown>) => void; passThroughOnException?: () => void };
@@ -16,6 +16,10 @@ export function createExports(manifest: SSRManifest) {
   const app = new App(manifest);
 
   const fetch = async (request: Request, env: Env, context: Ctx) => {
+    // www.knxplorer.app → knxplorer.app before anything else (one canonical host for SEO).
+    const canonical = canonicalHostRedirect(request.url);
+    if (canonical) return Response.redirect(canonical, 301);
+
     const target = languageRedirect({
       method: request.method,
       url: request.url,

@@ -17,6 +17,12 @@
 			"/de", "/de/", "/de/support", "/de/support/", "/de/privacy", "/de/privacy/", "/de/impressum", "/de/impressum/"
 		]
 	},
+	// knxplorer.app belongs to this Worker (Custom Domains; wrangler deploy attaches them).
+	// www is redirected to the bare domain in src/worker.ts.
+	"routes": [
+		{ "pattern": "knxplorer.app", "custom_domain": true },
+		{ "pattern": "www.knxplorer.app", "custom_domain": true }
+	],
 	// workers.dev stays on so PRs get preview URLs (.github/workflows/preview.yml).
 	"workers_dev": true,
 	"preview_urls": true,

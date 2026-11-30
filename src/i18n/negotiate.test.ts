@@ -1,7 +1,7 @@
 // Run: npm test (node --test, native TS type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { languageRedirect, pageFor, prefersGerman } from './negotiate.ts';
+import { canonicalHostRedirect, languageRedirect, pageFor, prefersGerman } from './negotiate.ts';
 
 const base = 'https://knxplorer.app';
 const de = 'de-DE,de;q=0.9,en;q=0.8';
@@ -61,4 +61,11 @@ test('no redirect for crawlers, missing header, assets or non-GET', () => {
   assert.equal(go('/favicon.svg', de), undefined);
   assert.equal(go('/', de, chrome, 'POST'), undefined);
   assert.equal(go('/', de, chrome, 'HEAD'), base + '/de');
+});
+
+test('www redirects to the bare domain, keeping path and query', () => {
+  assert.equal(canonicalHostRedirect('https://www.knxplorer.app/de/support?x=1'), 'https://knxplorer.app/de/support?x=1');
+  assert.equal(canonicalHostRedirect('https://www.knxplorer.app/'), 'https://knxplorer.app/');
+  assert.equal(canonicalHostRedirect('https://knxplorer.app/privacy'), undefined);
+  assert.equal(canonicalHostRedirect('https://pr-1-knxplorer-app.example.workers.dev/'), undefined);
 });

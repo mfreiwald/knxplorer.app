@@ -72,3 +72,11 @@ export function languageRedirect({ method, url, acceptLanguage, userAgent }: Red
   if (want === page.lang) return undefined;
   return new URL(page.paths[want] + u.search, u).href;
 }
+
+/** www.knxplorer.app → knxplorer.app (permanent). Returns the target, or undefined if the host is canonical. */
+export function canonicalHostRedirect(url: string): string | undefined {
+  const u = new URL(url);
+  if (!u.hostname.startsWith('www.')) return undefined;
+  u.hostname = u.hostname.slice(4);
+  return u.href;
+}
