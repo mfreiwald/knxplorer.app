@@ -29,7 +29,7 @@ export const en = {
   hero: {
     eyebrow: 'Beta · iPhone, iPad &amp; Mac',
     title: 'Your KNX bus.<br /><em>Live</em> and decoded.',
-    sub: 'KNXplorer shows every telegram on your KNX installation with name, room and value. Import your ETS project, filter in seconds, switch and dim right on site.',
+    sub: 'KNXplorer shows every telegram on your KNX installation with name, room and value. Import your ETS project, filter by room or function, and switch or dim right on site.',
     ctaBeta: 'Join the beta',
     ctaPlans: 'See plans',
     storeSoon: 'Coming soon to the App Store',
@@ -39,34 +39,34 @@ export const en = {
   },
   features: {
     eyebrow: 'On the bus',
-    title: 'Everything your installation says. In plain words.',
+    title: 'What your installation says, in plain words.',
     items: [
       {
         key: 'monitor',
         addr: '1.1.1',
         tag: 'Group monitor',
         title: 'Every telegram, <em>readable</em>.',
-        text: 'Source, group address, name, room and decoded value — as it happens. No more guessing what 3/1/12 means.',
+        text: 'Source, group address, name, room and decoded value, live. You see what 3/1/12 actually is.',
       },
       {
         key: 'project-rooms',
         addr: '1.1.2',
         tag: 'ETS project',
-        title: 'Import your project. See your <em>building</em>.',
+        title: 'Your ETS project, as a <em>building</em>.',
         text: 'Rooms, devices and group addresses straight from your <code>.knxproj</code>. Password-protected projects work too.',
       },
       {
         key: 'monitor-filter',
         addr: '1.1.3',
         tag: 'Filters',
-        title: 'Any telegram in <em>seconds</em>.',
+        title: 'Saved filters for the <em>next visit</em>.',
         text: 'Filter by room, function or sender. Save filters and pick them up on the next service call.',
       },
       {
         key: 'ga-detail',
         addr: '1.1.4',
         tag: 'Group addresses',
-        title: 'Every address <em>at a glance</em>.',
+        title: 'Group addresses with <em>history</em>.',
         text: 'Current value, history and datapoint type for each group address. Pin the ones you check most.',
       },
       {
@@ -74,7 +74,7 @@ export const en = {
         addr: '1.1.5',
         tag: 'Send telegrams',
         title: 'Test without a <em>laptop</em>.',
-        text: 'Switch, dim and write values from your phone. Read requests included — right where the actuator is.',
+        text: 'Switch, dim, write values and send read requests from your phone, right next to the actuator.',
       },
       {
         key: 'busmonitor',
@@ -86,8 +86,8 @@ export const en = {
     ],
     extrasTitle: 'Also on board',
     extras: [
-      { label: 'iPhone, iPad, Mac', text: 'One app, one subscription, all your devices.' },
-      { label: 'iCloud sync', text: 'Projects and gateways follow you — in your private iCloud.' },
+      { label: 'iPhone, iPad, Mac', text: 'One subscription covers all your devices.' },
+      { label: 'iCloud sync', text: 'Projects and gateways sync through your private iCloud.' },
       { label: 'Siri &amp; Shortcuts', text: 'Read and switch group addresses from Shortcuts.' },
       { label: 'Widgets', text: 'Your key addresses on the Home Screen.' },
       { label: 'No account', text: 'No sign-up, no ads. Your projects stay with you.' },
@@ -96,7 +96,7 @@ export const en = {
   },
   plans: {
     eyebrow: 'Plans',
-    title: 'Start free. Upgrade when the job needs it.',
+    title: 'Free to try. Pro or Premium when you need more.',
     intro: 'Subscriptions run through the App Store and can be cancelled anytime.',
     tiers: [
       { name: 'Free', price: '€0', period: '', note: 'Look around' },
@@ -117,7 +117,7 @@ export const en = {
     yes: 'Included',
     no: 'Not included',
     footnote:
-      'Prices shown for Germany incl. VAT. The price in your App Store applies. Downgrading never deletes data — it is just paused until you upgrade again.',
+      'Prices shown for Germany incl. VAT. The price in your App Store applies. Downgrading never deletes data. Anything above your plan’s limit is paused until you upgrade again.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -141,7 +141,7 @@ export const en = {
       },
       {
         q: 'When will it be in the App Store?',
-        a: `Soon. KNXplorer is in beta right now. Want to test it on your installation? Write to <a href="mailto:${mail}">${mail}</a>.`,
+        a: `Soon. KNXplorer is in beta right now. If you want to test it on your installation, write to <a href="mailto:${mail}">${mail}</a>.`,
       },
     ],
     more: 'More answers on the support page',
@@ -149,7 +149,7 @@ export const en = {
   beta: {
     eyebrow: 'Beta',
     title: 'Got a KNX installation? Test KNXplorer before launch.',
-    text: 'I am looking for beta testers — home owners and integrators alike. You get early access via TestFlight, I get honest feedback. Just send a short mail with your gateway model.',
+    text: 'I am looking for beta testers, home owners and integrators alike. TestFlight gets you the app before launch; in return I’d like honest feedback. Send me a short mail with your gateway model.',
     cta: 'Become a beta tester',
     subject: 'KNXplorer beta',
     or: 'or write to',
@@ -170,7 +170,7 @@ export const en = {
   support: {
     eyebrow: 'Support',
     title: 'How can I help?',
-    intro: 'Answers to the most common questions. If yours is missing, write me — I read every mail.',
+    intro: 'Answers to the most common questions. If yours is missing, write me. I read every mail.',
     groups: [
       {
         id: 'connection',
@@ -181,8 +181,8 @@ export const en = {
             a: 'Any KNX IP interface or IP router that supports <strong>KNXnet/IP tunneling</strong> (KNX IP interfaces and most IP routers). KNXplorer opens a tunneling connection to the gateway on UDP port 3671.',
           },
           {
-            q: 'Tunneling or routing — what is the difference?',
-            a: '<strong>Tunneling</strong> is a point-to-point connection between the app and one gateway. It is reliable, works with interfaces and routers, and is what KNXplorer uses. <strong>Routing</strong> sends telegrams as IP multicast between KNX IP routers. Pure routing connections (without tunneling) are not supported yet — most IP routers offer tunneling in addition, so use that.',
+            q: 'Tunneling or routing: what is the difference?',
+            a: '<strong>Tunneling</strong> is a point-to-point connection between the app and one gateway. KNXplorer uses tunneling; it is reliable and works with interfaces and routers. <strong>Routing</strong> sends telegrams as IP multicast between KNX IP routers. Pure routing connections (without tunneling) are not supported yet. Most IP routers also offer tunneling, so use that.',
           },
           {
             q: 'KNXplorer does not find my gateway.',
@@ -200,11 +200,11 @@ export const en = {
         items: [
           {
             q: 'How do I import my project?',
-            a: 'Export the project in ETS as <code>.knxproj</code> and open it in KNXplorer — from the Files app or with the import button in the app. Import is part of Pro and Premium.',
+            a: 'Export the project in ETS as <code>.knxproj</code> and open it in KNXplorer, from the Files app or with the import button in the app. Import is part of Pro and Premium.',
           },
           {
             q: 'My project is password-protected.',
-            a: 'No problem. KNXplorer asks for the project password during import. The password is used only on your device to open the file and is never sent anywhere.',
+            a: 'KNXplorer asks for the project password during import. The password is used only on your device to open the file and is never sent anywhere.',
           },
           {
             q: 'What do I get from the import?',
@@ -256,7 +256,7 @@ export const en = {
         'Device and OS version (e.g. iPhone 16, iOS 27.2)',
         'KNXplorer version (Settings → About)',
         'Gateway make and model',
-        'What you did and what happened — screenshots welcome',
+        'What you did and what happened (screenshots welcome)',
       ],
       cta: 'Write to support',
       subject: 'KNXplorer support',
@@ -325,7 +325,7 @@ export const en = {
       {
         h: 'This website',
         body: [
-          'knxplorer.app is hosted by Cloudflare, Inc. (Cloudflare Workers). When you visit the site, Cloudflare processes technically necessary data — IP address, date and time, requested page, browser and operating system — to deliver the site and protect it against attacks (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU–US Data Privacy Framework.',
+          'knxplorer.app is hosted by Cloudflare, Inc. (Cloudflare Workers). When you visit the site, Cloudflare processes technically necessary data (IP address, date and time, requested page, browser and operating system) to deliver the site and protect it against attacks (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU–US Data Privacy Framework.',
           'The website uses no analytics and no tracking. Fonts are served from this domain; no third-party content is loaded.',
           'The site is shown in the language your system asks for: it reads the language setting your browser sends (Accept-Language) and forwards you to the German or English version. Nothing is stored and no cookies are set.',
         ],

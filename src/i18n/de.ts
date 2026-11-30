@@ -8,14 +8,14 @@ const addr = `${P.name}<br />${P.street}<br />${P.city}<br />Deutschland`;
 export const de: typeof en = {
   meta: {
     ogLocale: 'de_DE',
-    homeTitle: 'KNXplorer — KNX-Busmonitor für iPhone, iPad & Mac',
+    homeTitle: 'KNXplorer – KNX-Busmonitor für iPhone, iPad & Mac',
     homeDescription:
       'Dein KNX-Bus live und lesbar. Gruppenmonitor, ETS-Projektimport, Filter, Telegramme senden und roher Busmonitor. Für iPhone, iPad und Mac.',
-    supportTitle: 'Support — KNXplorer',
+    supportTitle: 'Support – KNXplorer',
     supportDescription: 'Hilfe zu Gateways, ETS-Projektimport, Abos und dem Wiederherstellen von Käufen in KNXplorer.',
-    privacyTitle: 'Datenschutzerklärung — KNXplorer',
+    privacyTitle: 'Datenschutzerklärung – KNXplorer',
     privacyDescription: 'KNXplorer trackt dich nicht. Keine Analytics, keine Datenerhebung durch den Entwickler.',
-    legalTitle: 'Impressum — KNXplorer',
+    legalTitle: 'Impressum – KNXplorer',
     legalDescription: 'Impressum von KNXplorer und knxplorer.app.',
   },
   nav: {
@@ -30,7 +30,7 @@ export const de: typeof en = {
   hero: {
     eyebrow: 'Beta · iPhone, iPad &amp; Mac',
     title: 'Dein <span class="nowrap">KNX-Bus.</span><br /><em>Live</em> und lesbar.',
-    sub: 'KNXplorer zeigt jedes Telegramm deiner KNX-Anlage mit Name, Raum und Wert. ETS-Projekt importieren, in Sekunden filtern, direkt vor Ort schalten und dimmen.',
+    sub: 'KNXplorer zeigt jedes Telegramm deiner KNX-Anlage mit Name, Raum und Wert. Mit deinem ETS-Projekt filterst du nach Raum oder Funktion und schaltest oder dimmst direkt vor Ort.',
     ctaBeta: 'Beta testen',
     ctaPlans: 'Pläne ansehen',
     storeSoon: 'Bald im App Store',
@@ -40,42 +40,42 @@ export const de: typeof en = {
   },
   features: {
     eyebrow: 'Am Bus',
-    title: 'Alles, was deine Anlage sagt. In Klartext.',
+    title: 'Was deine Anlage sagt, im Klartext.',
     items: [
       {
         key: 'monitor',
         addr: '1.1.1',
         tag: 'Gruppenmonitor',
         title: 'Jedes Telegramm, <em>lesbar</em>.',
-        text: 'Quelle, Gruppenadresse, Name, Raum und dekodierter Wert — in Echtzeit. Nie wieder rätseln, was 3/1/12 ist.',
+        text: 'Quelle, Gruppenadresse, Name, Raum und dekodierter Wert, live. Du siehst sofort, was hinter 3/1/12 steckt.',
       },
       {
         key: 'project-rooms',
         addr: '1.1.2',
         tag: 'ETS-Projekt',
-        title: 'Projekt importieren. <em>Gebäude</em> da.',
+        title: 'Dein ETS-Projekt als <em>Gebäude</em>.',
         text: 'Räume, Geräte und Gruppenadressen direkt aus deiner <code>.knxproj</code>. Auch passwortgeschützte Projekte.',
       },
       {
         key: 'monitor-filter',
         addr: '1.1.3',
         tag: 'Filter',
-        title: 'Jedes Telegramm in <em>Sekunden</em>.',
-        text: 'Nach Raum, Funktion oder Sender filtern. Filter speichern und beim nächsten Einsatz wiederverwenden.',
+        title: 'Gespeicherte Filter für den <em>nächsten Einsatz</em>.',
+        text: 'Filtere nach Raum, Funktion oder Sender. Deine Filter speicherst du und nutzt sie beim nächsten Termin wieder.',
       },
       {
         key: 'ga-detail',
         addr: '1.1.4',
         tag: 'Gruppenadressen',
-        title: 'Jede Adresse <em>im Blick</em>.',
-        text: 'Aktueller Wert, Verlauf und Datenpunkttyp jeder Gruppenadresse. Die wichtigsten anheften.',
+        title: 'Gruppenadressen mit <em>Verlauf</em>.',
+        text: 'Aktueller Wert, Verlauf und Datenpunkttyp jeder Gruppenadresse. Die wichtigsten heftest du oben an.',
       },
       {
         key: 'send',
         addr: '1.1.5',
         tag: 'Telegramme senden',
         title: 'Testen ohne <em>Laptop</em>.',
-        text: 'Schalten, dimmen und Werte schreiben — vom iPhone aus. Leseanfragen inklusive, direkt am Aktor.',
+        text: 'Schalten, dimmen, Werte schreiben und Leseanfragen senden, vom iPhone aus direkt am Aktor.',
       },
       {
         key: 'busmonitor',
@@ -87,8 +87,8 @@ export const de: typeof en = {
     ],
     extrasTitle: 'Außerdem an Bord',
     extras: [
-      { label: 'iPhone, iPad, Mac', text: 'Eine App, ein Abo, alle Geräte.' },
-      { label: 'iCloud-Sync', text: 'Projekte und Gateways auf allen Geräten — in deinem privaten iCloud.' },
+      { label: 'iPhone, iPad, Mac', text: 'Ein Abo gilt auf all deinen Geräten.' },
+      { label: 'iCloud-Sync', text: 'Projekte und Gateways synchronisieren über dein privates iCloud.' },
       { label: 'Siri &amp; Kurzbefehle', text: 'Gruppenadressen per Kurzbefehl lesen und schalten.' },
       { label: 'Widgets', text: 'Die wichtigsten Adressen auf dem Home-Bildschirm.' },
       { label: 'Ohne Account', text: 'Keine Anmeldung, keine Werbung. Deine Projekte bleiben bei dir.' },
@@ -97,7 +97,7 @@ export const de: typeof en = {
   },
   plans: {
     eyebrow: 'Pläne',
-    title: 'Kostenlos starten. Upgraden, wenn der Job es braucht.',
+    title: 'Kostenlos ausprobieren. Pro oder Premium, wenn du mehr brauchst.',
     intro: 'Abos laufen über den App Store und sind jederzeit kündbar.',
     tiers: [
       { name: 'Free', price: '0 €', period: '', note: 'Zum Reinschauen' },
@@ -118,7 +118,7 @@ export const de: typeof en = {
     yes: 'Enthalten',
     no: 'Nicht enthalten',
     footnote:
-      'Preise für Deutschland inkl. MwSt. Maßgeblich ist der Preis in deinem App Store. Ein Downgrade löscht nie Daten — sie sind nur pausiert, bis du wieder upgradest.',
+      'Preise für Deutschland inkl. MwSt. Maßgeblich ist der Preis in deinem App Store. Ein Downgrade löscht keine Daten. Was über dem Limit deines Plans liegt, wird pausiert, bis du wieder hochstufst.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -142,15 +142,15 @@ export const de: typeof en = {
       },
       {
         q: 'Wann kommt die App in den App Store?',
-        a: `Bald. KNXplorer ist gerade in der Beta. Lust, es an deiner Anlage zu testen? Schreib an <a href="mailto:${mail}">${mail}</a>.`,
+        a: `Bald. KNXplorer ist gerade in der Beta. Wenn du es an deiner Anlage testen willst, schreib an <a href="mailto:${mail}">${mail}</a>.`,
       },
     ],
     more: 'Mehr Antworten auf der Support-Seite',
   },
   beta: {
     eyebrow: 'Beta',
-    title: 'KNX-Anlage zur Hand? Teste KNXplorer vor dem Launch.',
-    text: 'Ich suche Beta-Tester — Hausbesitzer genauso wie Integratoren. Du bekommst frühen Zugang über TestFlight, ich ehrliches Feedback. Einfach kurze Mail mit deinem Gateway-Modell.',
+    title: 'Du hast eine KNX-Anlage? Dann teste KNXplorer vor dem Start.',
+    text: 'Ich suche Beta-Tester, Hausbesitzer genauso wie Integratoren. Über TestFlight bekommst du die App vorab, ich dafür ehrliches Feedback. Schick mir eine kurze Mail mit deinem Gateway-Modell.',
     cta: 'Beta-Tester werden',
     subject: 'KNXplorer Beta',
     or: 'oder schreib an',
@@ -164,14 +164,14 @@ export const de: typeof en = {
     legalNotice: 'Impressum',
     terms: 'Nutzungsbedingungen (Apple-EULA)',
     contact: 'Kontakt',
-    made: 'Gebaut in Deutschland von',
+    made: 'Entwickelt in Deutschland von',
     trademark:
       'KNX ist eine eingetragene Marke der KNX Association. KNXplorer ist eine unabhängige App und steht in keiner Verbindung zur KNX Association. Apple, iPhone, iPad, Mac, iCloud und App Store sind Marken der Apple Inc.',
   },
   support: {
     eyebrow: 'Support',
     title: 'Wie kann ich helfen?',
-    intro: 'Antworten auf die häufigsten Fragen. Fehlt deine, schreib mir — ich lese jede Mail.',
+    intro: 'Antworten auf die häufigsten Fragen. Fehlt deine, schreib mir. Ich lese jede Mail.',
     groups: [
       {
         id: 'verbindung',
@@ -182,8 +182,8 @@ export const de: typeof en = {
             a: 'Alle KNX-IP-Schnittstellen und IP-Router mit <strong>KNXnet/IP Tunneling</strong> (IP-Schnittstellen und die meisten IP-Router). KNXplorer baut eine Tunneling-Verbindung zum Gateway auf UDP-Port 3671 auf.',
           },
           {
-            q: 'Tunneling oder Routing — was ist der Unterschied?',
-            a: '<strong>Tunneling</strong> ist eine Punkt-zu-Punkt-Verbindung zwischen App und einem Gateway. Zuverlässig, funktioniert mit Schnittstellen und Routern — und genau das nutzt KNXplorer. <strong>Routing</strong> verteilt Telegramme per IP-Multicast zwischen KNX-IP-Routern. Reine Routing-Verbindungen (ohne Tunneling) werden noch nicht unterstützt — die meisten IP-Router bieten zusätzlich Tunneling an, nimm das.',
+            q: 'Tunneling oder Routing: Was ist der Unterschied?',
+            a: '<strong>Tunneling</strong> ist eine Punkt-zu-Punkt-Verbindung zwischen App und einem Gateway. KNXplorer nutzt Tunneling; es ist zuverlässig und läuft mit Schnittstellen und Routern. <strong>Routing</strong> verteilt Telegramme per IP-Multicast zwischen KNX-IP-Routern. Reine Routing-Verbindungen (ohne Tunneling) werden noch nicht unterstützt. Die meisten IP-Router bieten zusätzlich Tunneling an, nimm dann das.',
           },
           {
             q: 'KNXplorer findet mein Gateway nicht.',
@@ -201,11 +201,11 @@ export const de: typeof en = {
         items: [
           {
             q: 'Wie importiere ich mein Projekt?',
-            a: 'Exportiere das Projekt in ETS als <code>.knxproj</code> und öffne es in KNXplorer — aus der Dateien-App oder über den Import-Knopf in der App. Der Import ist Teil von Pro und Premium.',
+            a: 'Exportiere das Projekt in ETS als <code>.knxproj</code> und öffne es in KNXplorer, aus der Dateien-App oder über den Import-Knopf in der App. Der Import ist Teil von Pro und Premium.',
           },
           {
             q: 'Mein Projekt ist passwortgeschützt.',
-            a: 'Kein Problem. KNXplorer fragt beim Import nach dem Projektpasswort. Das Passwort wird nur auf deinem Gerät zum Öffnen der Datei verwendet und nie übertragen.',
+            a: 'KNXplorer fragt beim Import nach dem Projektpasswort. Das Passwort wird nur auf deinem Gerät zum Öffnen der Datei verwendet und nie übertragen.',
           },
           {
             q: 'Was bringt mir der Import?',
@@ -251,17 +251,17 @@ export const de: typeof en = {
       },
     ],
     contact: {
-      title: 'Immer noch hängen geblieben?',
+      title: 'Kommst du nicht weiter?',
       text: 'Schreib mir eine Mail. Hilfreich sind:',
       checklist: [
         'Gerät und OS-Version (z. B. iPhone 16, iOS 27.2)',
         'KNXplorer-Version (Einstellungen → Über)',
         'Hersteller und Modell des Gateways',
-        'Was du gemacht hast und was passiert ist — gern mit Screenshots',
+        'Was du gemacht hast und was passiert ist (gern mit Screenshots)',
       ],
       cta: 'Support anschreiben',
       subject: 'KNXplorer Support',
-      response: 'KNXplorer wird von einem einzelnen Entwickler gebaut. Antwort meist innerhalb weniger Tage.',
+      response: 'KNXplorer entwickle ich allein. Ich antworte meist innerhalb weniger Tage.',
     },
   },
   privacy: {
@@ -326,7 +326,7 @@ export const de: typeof en = {
       {
         h: 'Diese Website',
         body: [
-          'knxplorer.app wird bei Cloudflare, Inc. (Cloudflare Workers) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten — IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem —, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert.',
+          'knxplorer.app wird bei Cloudflare, Inc. (Cloudflare Workers) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem), um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert.',
           'Die Website nutzt keine Analytics und kein Tracking. Schriften werden von dieser Domain ausgeliefert; es werden keine Inhalte Dritter geladen.',
           'Die Website erscheint in der Sprache deines Systems: Sie liest die Spracheinstellung, die dein Browser mitschickt (Accept-Language), und leitet dich auf die deutsche oder englische Fassung. Gespeichert wird dabei nichts, Cookies werden nicht gesetzt.',
         ],
@@ -384,7 +384,7 @@ export const de: typeof en = {
     ],
   },
   common: {
-    placeholderBanner: 'Entwurf: Markierte Felder sind Platzhalter und werden vor dem Launch ausgefüllt.',
+    placeholderBanner: 'Entwurf: Markierte Felder sind Platzhalter und werden vor dem Start ausgefüllt.',
     backHome: 'Zur Startseite',
     onThisPage: 'Auf dieser Seite',
   },
