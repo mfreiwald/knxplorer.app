@@ -58,7 +58,9 @@ Local check: `npm run build && npx wrangler dev --local`, then `curl -sI -H 'Acc
 
 Provider data (Impressum, privacy controller) lives in `src/i18n/provider.ts`, same as the SkyDeck imprint. If copy ever needs a placeholder again, use `<mark class="ph" data-placeholder>[…]</mark>`; legal pages containing one show a draft banner automatically.
 
-Prices in `src/i18n/{en,de}.ts` (`plans`) are not confirmed yet; check against App Store Connect before launch.
+Prices in `src/i18n/{en,de}.ts` (`plans`) must match App Store Connect.
+
+**Before PostHog ships (app or website):** update the privacy policy first. `privacy.summary`, `meta.privacyDescription` and the website section in `src/i18n/{en,de}.ts` still say "no analytics / no third-party SDKs". Add a PostHog section like getskydeck.app/privacy (what is collected, EU hosting, cookieless mode on the website).
 
 ## Assets
 
