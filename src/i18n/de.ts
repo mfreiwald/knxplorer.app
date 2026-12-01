@@ -102,7 +102,7 @@ export const de: typeof en = {
     tiers: [
       { name: 'Free', price: '0 €', period: '', note: 'Zum Reinschauen' },
       { name: 'Pro', price: '4,99 €', period: '/ Monat · 39,99 € / Jahr', note: 'Fürs eigene Haus' },
-      { name: 'Premium', price: '9,99 €', period: '/ Monat · 79,99 € / Jahr', note: 'Für Integratoren' },
+      { name: 'Premium', price: '11,99 €', period: '/ Monat · 99,99 € / Jahr', note: 'Für Integratoren' },
     ],
     rows: [
       { label: 'Live-Gruppenmonitor', values: ['30 Min. / Monat', 'Unbegrenzt', 'Unbegrenzt'] },
