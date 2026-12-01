@@ -101,7 +101,7 @@ export const en = {
     tiers: [
       { name: 'Free', price: '€0', period: '', note: 'Look around' },
       { name: 'Pro', price: '€4.99', period: '/ month · €39.99 / year', note: 'For your own home' },
-      { name: 'Premium', price: '€9.99', period: '/ month · €79.99 / year', note: 'For integrators' },
+      { name: 'Premium', price: '€11.99', period: '/ month · €99.99 / year', note: 'For integrators' },
     ],
     rows: [
       { label: 'Live group monitor', values: ['30 min / month', 'Unlimited', 'Unlimited'] },
