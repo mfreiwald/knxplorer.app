@@ -13,7 +13,7 @@ export const en = {
     supportTitle: 'Support — KNXplorer',
     supportDescription: 'Help with gateways, ETS project import, subscriptions and restoring purchases in KNXplorer.',
     privacyTitle: 'Privacy Policy — KNXplorer',
-    privacyDescription: 'KNXplorer does not track you. No analytics, no data collected by the developer.',
+    privacyDescription: 'No account, no ads, no tracking. Only usage statistics, never the contents of your installation.',
     legalTitle: 'Legal notice — KNXplorer',
     legalDescription: 'Legal notice (Impressum) for KNXplorer and knxplorer.app.',
   },
@@ -266,9 +266,9 @@ export const en = {
   privacy: {
     eyebrow: 'Privacy',
     title: 'Privacy Policy',
-    updated: 'Last updated: November 28, 2026',
+    updated: 'Last updated: December 3, 2026',
     summary:
-      '<strong>Short version:</strong> KNXplorer does not track you. No analytics, no advertising, no third-party SDKs, no account. The developer does not collect any data through the app. Your projects stay on your device and, if you use iCloud, in your private iCloud.',
+      '<strong>Short version:</strong> No account, no advertising, no tracking. Your projects stay on your device and, if you use iCloud, in your private iCloud. The app sends usage statistics without any contents of your installation; you can turn this off in Settings.',
     sections: [
       {
         h: 'Controller',
@@ -295,7 +295,14 @@ export const en = {
         h: 'Local network',
         body: [
           'To show and send telegrams, KNXplorer communicates over your local network with your KNX IP gateway (KNXnet/IP over UDP) and searches the local network for gateways. Your device asks for permission to access the local network. This communication stays within your network.',
-          'Apart from Apple services (App Store, StoreKit, iCloud), KNXplorer does not connect to any server. There is no server operated by the developer.',
+          'Apart from Apple services (App Store, StoreKit, iCloud) and usage statistics (see below), KNXplorer does not connect to any server.',
+        ],
+      },
+      {
+        h: 'Usage statistics',
+        body: [
+          'To improve the app, KNXplorer sends usage events to PostHog (PostHog Inc., servers in the EU): which features are used, whether connecting, importing or purchasing worked, error types, plus app version, device type and operating system. Events carry a pseudonymous ID that is the same on all your devices. Contents of your installation (group addresses, names, values, IP addresses, files) are never sent; your IP address is not stored.',
+          'The legal basis is our legitimate interest in a stable, improving app (Art. 6(1)(f) GDPR). You can object at any time in <em>Settings → Usage Data</em>; the app then stops sending.',
         ],
       },
       {
@@ -334,7 +341,7 @@ export const en = {
         h: 'Your rights',
         body: [
           'Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and to object. You can also lodge a complaint with a data protection supervisory authority.',
-          'Because the developer does not store any app data, you control it yourself: deleting the app removes local data; iCloud data can be deleted in your iCloud settings.',
+          'You control your project data yourself: deleting the app removes local data; iCloud data can be deleted in your iCloud settings. To access or delete usage statistics, send me the ID shown in <em>Settings → Usage Data</em>.',
         ],
       },
       {
