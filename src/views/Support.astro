@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import FaqList from '../components/FaqList.astro';
 import { mailto, site, t, type Lang } from '../i18n/config';
+import { help } from '../help/help';
 
 interface Props {
   lang: Lang;
@@ -10,20 +11,44 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const s = d.support;
+// FAQ + guides come from the app repo (shared JSON, `make sync-help` there).
+const content = help(lang);
 ---
 
 <Base lang={lang} route="support" title={d.meta.supportTitle} description={d.meta.supportDescription}>
   <PageHead eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
     <nav class="jump" aria-label={d.common.onThisPage}>
-      {s.groups.map((g) => <a href={`#${g.id}`} set:html={g.title} />)}
+      <a href="#guides">{s.guidesTitle}</a>
+      {content.faq.map((g) => <a href={`#${g.id}`} set:html={g.title} />)}
       <a href="#contact">{d.footer.contact}</a>
     </nav>
   </PageHead>
 
   <div class="wrap body">
     <div class="groups">
+      <section id="guides" class="group">
+        <h2>{s.guidesTitle}</h2>
+        <div class="guides">
+          {
+            content.guides.map((g) => (
+              <article id={`guide-${g.id}`} class="guide">
+                <h3>{g.title}</h3>
+                <p set:html={g.intro} />
+                <ol>
+                  {g.steps.map((step) => (
+                    <li>
+                      <span set:html={step.html} />
+                      {step.image && <img src={step.image} alt="" loading="lazy" />}
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            ))
+          }
+        </div>
+      </section>
       {
-        s.groups.map((g) => (
+        content.faq.map((g) => (
           <section id={g.id} class="group">
             <h2 set:html={g.title} />
             <FaqList items={g.items} />
@@ -86,6 +111,50 @@ const s = d.support;
   .group h2 {
     font-size: clamp(26px, 3vw, 34px);
     margin-bottom: 14px;
+  }
+
+  .guides {
+    display: grid;
+    gap: 20px;
+  }
+
+  .guide {
+    padding: 24px 28px;
+    border-radius: var(--r-lg);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+  }
+
+  .guide h3 {
+    font-size: clamp(20px, 2.2vw, 24px);
+    margin-bottom: 8px;
+  }
+
+  .guide > p {
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+
+  .guide ol {
+    margin: 0;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 10px;
+  }
+
+  .guide ol li {
+    padding-left: 4px;
+  }
+
+  .guide ol li::before {
+    content: none;
+  }
+
+  .guide img {
+    display: block;
+    max-width: 280px;
+    margin-top: 10px;
+    border-radius: 12px;
   }
 
   .contact {

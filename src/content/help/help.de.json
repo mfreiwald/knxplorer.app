@@ -1,0 +1,146 @@
+{
+  "guides": [
+    {
+      "id": "widgets",
+      "title": "Schalten ohne App",
+      "intro": "Mit dem Steuerelement **KNX-Schalter** schaltest du eine Gruppenadresse aus dem Kontrollzentrum oder vom Sperrbildschirm, ohne KNXplorer zu öffnen. Die Adressen kommen aus deinem importierten ETS-Projekt. **Benötigt Pro.**",
+      "steps": [
+        {
+          "text": "Öffne das Kontrollzentrum, tippe auf **+** und dann auf **Steuerelement hinzufügen**. Suche nach **KNXplorer** und wähle **KNX-Schalter**."
+        },
+        {
+          "text": "Wähle Gateway und Gruppenadresse, wenn iOS danach fragt. Zur Auswahl stehen die Schalt-Adressen (Ein/Aus) aus deinem Projekt. Ändern kannst du sie später mit langem Druck auf das Steuerelement."
+        },
+        {
+          "text": "Auf dem **Sperrbildschirm**: lange drücken, **Anpassen**, dann unten links oder rechts ein Steuerelement durch **KNX-Schalter** ersetzen."
+        },
+        {
+          "text": "Hat dein iPhone eine **Action-Taste**: Einstellungen → Action-Taste → **Steuerelement** → **KNX-Schalter**."
+        },
+        {
+          "text": "Auf dem **Mac**: Kontrollzentrum in der Menüleiste öffnen, **Steuerelemente bearbeiten** und **KNX-Schalter** hinzufügen."
+        },
+        {
+          "text": "Das Gateway muss erreichbar sein: gleiches WLAN wie zu Hause oder ein aktives VPN."
+        }
+      ]
+    },
+    {
+      "id": "siri",
+      "title": "Siri & Kurzbefehle",
+      "intro": "KNXplorer bringt Kurzbefehle mit, die Siri ohne Einrichtung versteht. Sag zum Beispiel:",
+      "steps": [
+        {
+          "text": "„Lies **Licht Küche** in KNXplorer“ oder „Was ist **Licht Küche** in KNXplorer“ liest den aktuellen Wert."
+        },
+        {
+          "text": "„Schalte **Licht Küche** in KNXplorer“ oder „Schalte **Licht Küche** um in KNXplorer“ schaltet eine Schalt-Adresse. **Benötigt Pro.**"
+        },
+        {
+          "text": "Statt **Licht Küche** nennst du den Namen einer Gruppenadresse. Namen kommen aus deinem importierten ETS-Projekt (**Pro**). In der Kurzbefehle-App kannst du die Aktionen auch in eigene Abläufe einbauen."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "connection",
+      "title": "Gateway & Verbindung",
+      "items": [
+        {
+          "id": "gateways-supported",
+          "question": "Welche Gateways werden unterstützt?",
+          "answer": "Alle KNX-IP-Schnittstellen und IP-Router mit **KNXnet/IP Tunneling** (IP-Schnittstellen und die meisten IP-Router). KNXplorer baut eine Tunneling-Verbindung zum Gateway auf UDP-Port 3671 auf."
+        },
+        {
+          "id": "tunneling-vs-routing",
+          "question": "Tunneling oder Routing: Was ist der Unterschied?",
+          "answer": "**Tunneling** ist eine Punkt-zu-Punkt-Verbindung zwischen App und einem Gateway. KNXplorer nutzt Tunneling; es ist zuverlässig und läuft mit Schnittstellen und Routern. **Routing** verteilt Telegramme per IP-Multicast zwischen KNX-IP-Routern. Reine Routing-Verbindungen (ohne Tunneling) werden noch nicht unterstützt. Die meisten IP-Router bieten zusätzlich Tunneling an, nimm dann das."
+        },
+        {
+          "id": "gateway-not-found",
+          "question": "KNXplorer findet mein Gateway nicht.",
+          "answer": "Prüfe, ob iPhone oder Mac im selben Netzwerk wie das Gateway sind (kein Gast-WLAN) und ob KNXplorer das lokale Netzwerk nutzen darf: *Einstellungen → Datenschutz & Sicherheit → Lokales Netzwerk → KNXplorer*. Blockiert dein Netzwerk die Suche, leg das Gateway manuell mit IP-Adresse und Port 3671 an."
+        },
+        {
+          "id": "connection-refused",
+          "question": "Die Verbindung wird abgelehnt oder bricht ab.",
+          "answer": "Viele Schnittstellen bieten nur wenige Tunneling-Verbindungen. Schließ ETS oder andere Visualisierungen, die denselben Tunnel nutzen, oder gib im Gateway einen freien Tunnel frei. KNX IP Secure wird noch nicht unterstützt."
+        },
+        {
+          "id": "remote-access",
+          "question": "Kann ich KNXplorer von unterwegs nutzen?",
+          "answer": "Ja, über ein **VPN** in dein Heimnetz (zum Beispiel WireGuard auf deinem Router). KNXplorer braucht direkten Zugriff auf das Gateway (UDP-Port 3671). Mit aktivem VPN verbindest du dich wie zu Hause. Gib den Gateway-Port nicht ins Internet frei, das ist unsicher."
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "ETS-Projekt",
+      "items": [
+        {
+          "id": "import-project",
+          "question": "Wie importiere ich mein Projekt?",
+          "answer": "Exportiere das Projekt in ETS als `.knxproj` und öffne es in KNXplorer, aus der Dateien-App oder über den Import-Knopf in der App. Der Import ist Teil von Pro und Premium."
+        },
+        {
+          "id": "password-protected",
+          "question": "Mein Projekt ist passwortgeschützt.",
+          "answer": "KNXplorer fragt beim Import nach dem Projektpasswort. Das Passwort wird nur auf deinem Gerät zum Öffnen der Datei verwendet und nie übertragen."
+        },
+        {
+          "id": "import-benefits",
+          "question": "Was bringt mir der Import?",
+          "answer": "Gebäudestruktur, Räume, Geräte und Gruppenadressen mit Namen und Datenpunkttypen. Der Monitor zeigt dann Namen und dekodierte Werte statt nackter Adressen."
+        }
+      ]
+    },
+    {
+      "id": "subscription",
+      "title": "Abo & Käufe",
+      "items": [
+        {
+          "id": "manage-subscription",
+          "question": "Wie verwalte oder kündige ich mein Abo?",
+          "answer": "Abos laufen über Apple. Auf iPhone oder iPad: *Einstellungen → [dein Name] → Abonnements → KNXplorer*. Auf dem Mac: *App Store → dein Account → Accounteinstellungen → Abonnements → Verwalten*. Auf iPhone und iPad auch direkt in KNXplorer: *Einstellungen → Abonnement → Abo verwalten*. Kündige spätestens 24 Stunden vor der Verlängerung."
+        },
+        {
+          "id": "restore-purchases",
+          "question": "Wie stelle ich meine Käufe wieder her?",
+          "answer": "Öffne KNXplorer → *Einstellungen → Abonnement → Käufe wiederherstellen*. Achte darauf, mit der Apple-ID angemeldet zu sein, mit der du das Abo abgeschlossen hast."
+        },
+        {
+          "id": "refund",
+          "question": "Bekomme ich mein Geld zurück?",
+          "answer": "Erstattungen wickelt Apple ab, nicht ich. Anfrage unter [reportaproblem.apple.com](https://reportaproblem.apple.com)."
+        },
+        {
+          "id": "downgrade",
+          "question": "Was passiert bei einem Downgrade?",
+          "answer": "Nichts wird gelöscht. Projekte, Gateways und gespeicherte Filter über dem Limit deines Plans werden pausiert und sind sofort wieder da, sobald du wieder upgradest."
+        },
+        {
+          "id": "locked-names",
+          "question": "Warum sehe ich keine Namen mehr, nur Adressen?",
+          "answer": "Ein importiertes Projekt braucht Pro. Läuft dein Abo aus, bleibt das Projekt erhalten, aber Namen, Räume und Datentypen sind gesperrt und der Monitor zeigt nur Gruppenadressen. Mit Pro ist sofort alles wieder da. Über dem Limit deines Plans wählst du selbst, welche Projekte und Gateways aktiv bleiben."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Daten & Geräte",
+      "items": [
+        {
+          "id": "devices",
+          "question": "Welche Geräte werden unterstützt?",
+          "answer": "iPhone, iPad und Mac mit iOS, iPadOS bzw. macOS 27.2 oder neuer. Ein Abo gilt für alle Geräte mit derselben Apple-ID."
+        },
+        {
+          "id": "icloud-sync",
+          "question": "Wie funktioniert die Synchronisation?",
+          "answer": "Bist du bei iCloud angemeldet, synchronisieren Projekte, Gateways, gespeicherte Filter und Einstellungen über dein privates iCloud. Ich habe darauf keinen Zugriff. Die Telegramme im Monitor bleiben auf dem Gerät. Ohne iCloud bleibt alles auf dem Gerät."
+        }
+      ]
+    }
+  ]
+}

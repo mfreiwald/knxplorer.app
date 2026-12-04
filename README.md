@@ -20,7 +20,7 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 | `npm run dev`     | Dev server at `localhost:4321`          |
 | `npm run build`   | Build to `./dist/`                      |
 | `npx wrangler dev` | Run the built Worker locally (incl. language redirect) |
-| `npm test`        | Unit tests (language negotiation)       |
+| `npm test`        | Unit tests (language negotiation, help content) |
 
 ## Structure
 
@@ -34,6 +34,7 @@ Website for [KNXplorer](https://knxplorer.app) — KNX bus monitor for iPhone, i
 - **The app links to `/privacy` and `/support`** — keep those paths stable.
 - `src/pages/**` are one-line wrappers; layout lives in `src/views` + `src/components`.
 - **All copy** lives in `src/i18n/en.ts` and `src/i18n/de.ts` (same shape; `de` is typed against `en`). Strings may contain inline HTML.
+- **Support FAQ and guides are not edited here.** They come from the app repo (`KNXplorer/Features/Settings/Sources/Settings/Resources/Help/help.{de,en}.json`, also shown in the app under Settings → Help & Tips). Change them there, run `make sync-help WEB=<path to this repo>` in the app repo, and commit the copied `src/content/help/*.json` (and `public/help/*.png`) here. `src/help/help.ts` renders their inline Markdown (`src/help/markdown.ts`).
 - Route map, hreflang and site constants: `src/i18n/config.ts`.
 - Light/dark follow `prefers-color-scheme` only (no toggle). Tokens: `src/styles/global.css`.
 - Fonts are self-hosted via Fontsource (no Google Fonts requests — GDPR).
