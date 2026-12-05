@@ -1,0 +1,146 @@
+{
+  "guides": [
+    {
+      "id": "widgets",
+      "title": "Switch without the app",
+      "intro": "With the **KNX Switch** control you switch a group address from Control Center or the Lock Screen, without opening KNXplorer. The addresses come from your imported ETS project. **Requires Pro.**",
+      "steps": [
+        {
+          "text": "Open Control Center, tap **+**, then **Add a Control**. Search for **KNXplorer** and choose **KNX Switch**."
+        },
+        {
+          "text": "Choose the gateway and group address when iOS asks. You can pick the switching addresses (on/off) from your project. To change them later, touch and hold the control."
+        },
+        {
+          "text": "On the **Lock Screen**: touch and hold, tap **Customize**, then replace the control at the bottom left or right with **KNX Switch**."
+        },
+        {
+          "text": "If your iPhone has an **Action button**: Settings → Action Button → **Controls** → **KNX Switch**."
+        },
+        {
+          "text": "On the **Mac**: open Control Center in the menu bar, choose **Edit Controls** and add **KNX Switch**."
+        },
+        {
+          "text": "The gateway has to be reachable: same Wi-Fi as at home, or an active VPN."
+        }
+      ]
+    },
+    {
+      "id": "siri",
+      "title": "Siri & Shortcuts",
+      "intro": "KNXplorer comes with shortcuts that Siri understands without any setup. For example, say:",
+      "steps": [
+        {
+          "text": "“Read **Kitchen Light** in KNXplorer” or “What is **Kitchen Light** in KNXplorer” reads the current value."
+        },
+        {
+          "text": "“Toggle **Kitchen Light** in KNXplorer” or “Switch **Kitchen Light** in KNXplorer” switches a switching address. **Requires Pro.**"
+        },
+        {
+          "text": "Instead of **Kitchen Light**, say the name of a group address. Names come from your imported ETS project (**Pro**). In the Shortcuts app you can also use the actions in your own shortcuts."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "connection",
+      "title": "Gateway & connection",
+      "items": [
+        {
+          "id": "gateways-supported",
+          "question": "Which gateways are supported?",
+          "answer": "Any KNX IP interface or IP router that supports **KNXnet/IP tunneling** (KNX IP interfaces and most IP routers). KNXplorer opens a tunneling connection to the gateway on UDP port 3671."
+        },
+        {
+          "id": "tunneling-vs-routing",
+          "question": "Tunneling or routing: what is the difference?",
+          "answer": "**Tunneling** is a point-to-point connection between the app and one gateway. KNXplorer uses tunneling; it is reliable and works with interfaces and routers. **Routing** sends telegrams as IP multicast between KNX IP routers. Pure routing connections (without tunneling) are not supported yet. Most IP routers also offer tunneling, so use that."
+        },
+        {
+          "id": "gateway-not-found",
+          "question": "KNXplorer does not find my gateway.",
+          "answer": "Make sure your iPhone or Mac is on the same network as the gateway (not a guest Wi-Fi), and that KNXplorer may use the local network: *Settings → Privacy & Security → Local Network → KNXplorer*. If discovery is blocked in your network, add the gateway manually with its IP address and port 3671."
+        },
+        {
+          "id": "connection-refused",
+          "question": "The connection is refused or drops.",
+          "answer": "Many interfaces only offer a limited number of tunneling connections. Close ETS or other visualizations that use the same tunnel, or assign a free tunnel in the gateway. KNX IP Secure is not supported yet."
+        },
+        {
+          "id": "remote-access",
+          "question": "Can I use KNXplorer when I am away from home?",
+          "answer": "Yes, through a **VPN** into your home network (for example WireGuard on your router). KNXplorer needs direct access to the gateway (UDP port 3671). With the VPN on, you connect just like at home. Do not expose the gateway port to the internet, that is not safe."
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "ETS project",
+      "items": [
+        {
+          "id": "import-project",
+          "question": "How do I import my project?",
+          "answer": "Export the project in ETS as `.knxproj` and open it in KNXplorer, from the Files app or with the import button in the app. Import is part of Pro and Premium."
+        },
+        {
+          "id": "password-protected",
+          "question": "My project is password-protected.",
+          "answer": "KNXplorer asks for the project password during import. The password is used only on your device to open the file and is never sent anywhere."
+        },
+        {
+          "id": "import-benefits",
+          "question": "What do I get from the import?",
+          "answer": "Building structure, rooms, devices and group addresses with names and datapoint types. The monitor then shows names and decoded values instead of bare addresses."
+        }
+      ]
+    },
+    {
+      "id": "subscription",
+      "title": "Subscription & purchases",
+      "items": [
+        {
+          "id": "manage-subscription",
+          "question": "How do I manage or cancel my subscription?",
+          "answer": "Subscriptions are handled by Apple. On iPhone or iPad: *Settings → [your name] → Subscriptions → KNXplorer*. On Mac: *App Store → your account → Account Settings → Subscriptions → Manage*. On iPhone and iPad also directly in KNXplorer: *Settings → Subscription → Manage Subscription*. Cancel at least 24 hours before the renewal date."
+        },
+        {
+          "id": "restore-purchases",
+          "question": "How do I restore my purchases?",
+          "answer": "Open KNXplorer → *Settings → Subscription → Restore Purchases*. Make sure you are signed in with the Apple ID you used to subscribe."
+        },
+        {
+          "id": "refund",
+          "question": "Can I get a refund?",
+          "answer": "Refunds are handled by Apple, not by me. Request one at [reportaproblem.apple.com](https://reportaproblem.apple.com)."
+        },
+        {
+          "id": "downgrade",
+          "question": "What happens if I downgrade?",
+          "answer": "Nothing is deleted. Projects, gateways and saved filters above your plan’s limit are paused and come back as soon as you upgrade again."
+        },
+        {
+          "id": "locked-names",
+          "question": "Why do I only see addresses, no names?",
+          "answer": "An imported project needs Pro. When your subscription ends, the project stays, but names, rooms and datapoint types are locked and the monitor shows group addresses only. With Pro everything is back right away. Above your plan's limit you choose which projects and gateways stay active."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data & devices",
+      "items": [
+        {
+          "id": "devices",
+          "question": "Which devices are supported?",
+          "answer": "iPhone, iPad and Mac with iOS, iPadOS or macOS 27.2 or later. One subscription covers all devices with the same Apple ID."
+        },
+        {
+          "id": "icloud-sync",
+          "question": "How does sync work?",
+          "answer": "If you are signed in to iCloud, projects, gateways, saved filters and settings sync through your private iCloud. I have no access to it. Telegrams in the monitor stay on the device. Without iCloud everything stays on the device."
+        }
+      ]
+    }
+  ]
+}
