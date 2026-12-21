@@ -190,7 +190,7 @@ export const de: typeof en = {
   privacy: {
     eyebrow: 'Datenschutz',
     title: 'Datenschutzerklärung',
-    updated: 'Stand: 3. Dezember 2026',
+    updated: 'Stand: 21. Dezember 2026',
     summary:
       '<strong>Kurz gesagt:</strong> Kein Account, keine Werbung, kein Tracking. Deine Projekte bleiben auf deinem Gerät und, wenn du iCloud nutzt, in deinem privaten iCloud. Die App sendet Nutzungsstatistiken ohne Inhalte deiner Anlage; abschalten kannst du das in den Einstellungen.',
     sections: [
@@ -225,14 +225,14 @@ export const de: typeof en = {
       {
         h: 'Nutzungsstatistiken',
         body: [
-          'Um die App zu verbessern, sendet KNXplorer Nutzungsereignisse an PostHog (PostHog Inc., Server in der EU): welche Funktionen genutzt werden, ob Verbindung, Import oder Kauf geklappt haben, Fehlerarten, dazu App-Version, Gerätetyp und Betriebssystem. Die Ereignisse tragen eine pseudonyme Kennung, die auf deinen Geräten gleich ist. Inhalte deiner Anlage (Gruppenadressen, Namen, Werte, IP-Adressen, Dateien) werden nie gesendet; deine IP-Adresse wird nicht gespeichert.',
+          'Um die App zu verbessern, sendet KNXplorer Nutzungsereignisse an PostHog (PostHog Inc., Server in der EU): welche Funktionen genutzt werden, ob Verbindung, Import oder Kauf geklappt haben, Fehlerarten, dazu App-Version, Gerätetyp und Betriebssystem. Die Ereignisse tragen eine pseudonyme Kennung, die auf deinen Geräten gleich ist. Inhalte deiner Anlage (Gruppenadressen, Namen, Werte, IP-Adressen, Dateien) werden nie gesendet; deine IP-Adresse wird nicht gespeichert. PostHog löscht die Ereignisse nach 7 Jahren.',
           'Rechtsgrundlage ist unser berechtigtes Interesse an einer stabilen, verbesserten App (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit unter <em>Einstellungen → Nutzungsdaten</em> widersprechen; die App sendet dann nichts mehr.',
         ],
       },
       {
         h: 'Abonnements und Käufe',
         body: [
-          'Abos werden von Apple über den App Store (StoreKit) verkauft und abgewickelt. Der Entwickler erhält keine Zahlungsdaten und keine personenbezogenen Daten über dich. Die App fragt bei Apple nur ab, welcher Plan aktiv ist, um Funktionen freizuschalten. Es gelten die Bedingungen und die Datenschutzrichtlinie von Apple.',
+          'Abos werden von Apple über den App Store (StoreKit) verkauft und abgewickelt. Der Entwickler erhält keine Zahlungsdaten und weder deinen Namen noch deine E-Mail-Adresse. Kaufereignisse (Plan, Laufzeit, Betrag, Kündigung oder Erstattung) gehören zu den Nutzungsstatistiken und sind nur mit der pseudonymen Kennung verknüpft. Die App fragt bei Apple ab, welcher Plan aktiv ist, um Funktionen freizuschalten. Es gelten die Bedingungen und die Datenschutzrichtlinie von Apple.',
         ],
       },
       {
