@@ -189,7 +189,7 @@ export const en = {
   privacy: {
     eyebrow: 'Privacy',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 3, 2026',
+    updated: 'Last updated: December 21, 2026',
     summary:
       '<strong>Short version:</strong> No account, no advertising, no tracking. Your projects stay on your device and, if you use iCloud, in your private iCloud. The app sends usage statistics without any contents of your installation; you can turn this off in Settings.',
     sections: [
@@ -224,14 +224,14 @@ export const en = {
       {
         h: 'Usage statistics',
         body: [
-          'To improve the app, KNXplorer sends usage events to PostHog (PostHog Inc., servers in the EU): which features are used, whether connecting, importing or purchasing worked, error types, plus app version, device type and operating system. Events carry a pseudonymous ID that is the same on all your devices. Contents of your installation (group addresses, names, values, IP addresses, files) are never sent; your IP address is not stored.',
+          'To improve the app, KNXplorer sends usage events to PostHog (PostHog Inc., servers in the EU): which features are used, whether connecting, importing or purchasing worked, error types, plus app version, device type and operating system. Events carry a pseudonymous ID that is the same on all your devices. Contents of your installation (group addresses, names, values, IP addresses, files) are never sent; your IP address is not stored. PostHog deletes the events after 7 years.',
           'The legal basis is our legitimate interest in a stable, improving app (Art. 6(1)(f) GDPR). You can object at any time in <em>Settings → Usage Data</em>; the app then stops sending.',
         ],
       },
       {
         h: 'Subscriptions and purchases',
         body: [
-          'Subscriptions are sold and processed by Apple through the App Store (StoreKit). The developer receives no payment data and no personal data about you. The app only checks with Apple which plan is active, to unlock features. Apple’s terms and privacy policy apply.',
+          'Subscriptions are sold and processed by Apple through the App Store (StoreKit). The developer receives no payment data and neither your name nor your email address. Purchase events (plan, billing period, amount, cancellation or refund) are part of the usage statistics and linked only to the pseudonymous ID. The app checks with Apple which plan is active, to unlock features. Apple’s terms and privacy policy apply.',
         ],
       },
       {
