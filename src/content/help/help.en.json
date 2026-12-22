@@ -102,12 +102,12 @@
         {
           "id": "manage-subscription",
           "question": "How do I manage or cancel my subscription?",
-          "answer": "Subscriptions are handled by Apple. On iPhone or iPad: *Settings → [your name] → Subscriptions → KNXplorer*. On Mac: *App Store → your account → Account Settings → Subscriptions → Manage*. On iPhone and iPad also directly in KNXplorer: *Settings → Subscription → Manage Subscription*. Cancel at least 24 hours before the renewal date."
+          "answer": "Subscriptions are handled by Apple. On iPhone or iPad: *Settings → [your name] → Subscriptions → KNXplorer*. On Mac: *App Store → your account → Account Settings → Subscriptions → Manage*. On iPhone and iPad also directly in KNXplorer: *Settings → Your Plan → Manage Subscription*. Cancel at least 24 hours before the renewal date."
         },
         {
           "id": "restore-purchases",
           "question": "How do I restore my purchases?",
-          "answer": "Open KNXplorer → *Settings → Subscription → Restore Purchases*. Make sure you are signed in with the Apple ID you used to subscribe."
+          "answer": "On iPhone or iPad: KNXplorer → *Settings → Your Plan → Restore Purchases*. On Mac: KNXplorer → *Settings → Subscription → Restore Purchases*. Make sure you are signed in with the Apple ID you used to subscribe."
         },
         {
           "id": "refund",

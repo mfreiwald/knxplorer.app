@@ -102,12 +102,12 @@
         {
           "id": "manage-subscription",
           "question": "Wie verwalte oder kündige ich mein Abo?",
-          "answer": "Abos laufen über Apple. Auf iPhone oder iPad: *Einstellungen → [dein Name] → Abonnements → KNXplorer*. Auf dem Mac: *App Store → dein Account → Accounteinstellungen → Abonnements → Verwalten*. Auf iPhone und iPad auch direkt in KNXplorer: *Einstellungen → Abonnement → Abo verwalten*. Kündige spätestens 24 Stunden vor der Verlängerung."
+          "answer": "Abos laufen über Apple. Auf iPhone oder iPad: *Einstellungen → [dein Name] → Abonnements → KNXplorer*. Auf dem Mac: *App Store → dein Account → Accounteinstellungen → Abonnements → Verwalten*. Auf iPhone und iPad auch direkt in KNXplorer: *Einstellungen → Dein Plan → Abo verwalten*. Kündige spätestens 24 Stunden vor der Verlängerung."
         },
         {
           "id": "restore-purchases",
           "question": "Wie stelle ich meine Käufe wieder her?",
-          "answer": "Öffne KNXplorer → *Einstellungen → Abonnement → Käufe wiederherstellen*. Achte darauf, mit der Apple-ID angemeldet zu sein, mit der du das Abo abgeschlossen hast."
+          "answer": "Auf iPhone oder iPad: KNXplorer → *Einstellungen → Dein Plan → Käufe wiederherstellen*. Auf dem Mac: KNXplorer → *Einstellungen → Abo → Käufe wiederherstellen*. Achte darauf, mit der Apple-ID angemeldet zu sein, mit der du das Abo abgeschlossen hast."
         },
         {
           "id": "refund",
