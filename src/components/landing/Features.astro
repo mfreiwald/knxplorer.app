@@ -184,14 +184,11 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, '');
   /* scroll-driven reveal where supported */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .node .text,
-      .node .media {
+      /* Text only: Apple's terms forbid animating the iPhone bezel in .media. */
+      .node .text {
         animation: reveal linear both;
         animation-timeline: view();
         animation-range: entry 0% cover 30%;
-      }
-      .node .media {
-        animation-range: entry 10% cover 38%;
       }
     }
   }
