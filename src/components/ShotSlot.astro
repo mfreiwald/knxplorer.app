@@ -1,8 +1,10 @@
 ---
-// App screenshot in a CSS device frame. Light page → light screen, dark page → dark screen.
-// Files (from `make shots-web` in the app repo): public/shots/{lang}/{scene}-{light,dark}.png,
-// bare iPhone screen, 660 px wide, 1320×2868 aspect. Until `site.screenshotsAvailable` is true,
-// a marked placeholder (data-placeholder) is rendered with the same frame.
+// App screenshot in Apple's official iPhone 18 Pro Max bezel. Light page → light screen in the
+// black bezel, dark page → dark screen in the silver one. Files (from `make shots-web` in the app
+// repo): public/shots/{lang}/{scene}-{light,dark}.png, 735×1500, bezel flattened in.
+// Apple's terms: show the bezel as is — no shadow, reflection, tilt, crop or anything on top of it,
+// and never put the bare bezel in this (public) repo. Until `site.screenshotsAvailable` is true,
+// a marked placeholder (data-placeholder) is rendered instead.
 import { site, type Lang } from '../i18n/config';
 
 interface Props {
@@ -24,12 +26,12 @@ const base = `/shots/${lang}/${scene}`;
   {
     site.screenshotsAvailable ? (
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.png`} width="660" height="1434" />
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}-dark.png`} width="735" height="1500" />
         <img
           src={`${base}-light.png`}
           alt={alt}
-          width="660"
-          height="1434"
+          width="735"
+          height="1500"
           loading={eager ? 'eager' : 'lazy'}
           fetchpriority={eager ? 'high' : undefined}
           decoding="async"
@@ -49,31 +51,20 @@ const base = `/shots/${lang}/${scene}`;
   .frame {
     margin: 0;
     width: min(100%, 300px);
-    padding: 9px;
-    border-radius: 46px;
-    background: linear-gradient(160deg, #2a3350, #0d1226 60%);
-    box-shadow:
-      0 0 0 1.5px rgba(255, 255, 255, 0.14) inset,
-      0 40px 70px -34px rgba(2, 6, 20, 0.55),
-      0 0 0 1px rgba(0, 0, 0, 0.35);
   }
 
   picture,
-  img,
-  .placeholder {
+  img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1320 / 2868;
-    border-radius: 38px;
-  }
-
-  img {
-    object-fit: cover;
-    background: var(--bg-sunken);
+    aspect-ratio: 735 / 1500;
   }
 
   .placeholder {
+    width: 100%;
+    aspect-ratio: 1320 / 2868;
+    border-radius: 38px;
     position: relative;
     display: grid;
     place-content: center;
