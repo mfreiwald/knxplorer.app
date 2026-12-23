@@ -20,8 +20,6 @@ export const site = {
   authorUrl: 'https://freiwald.dev',
   eula: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
   appStoreId: '1667641210',
-  /** Flip to true once the app is live: shows the store badge + Smart App Banner. */
-  appStoreLive: false,
   /** Flip to true once `make shots-web` (app repo) filled public/shots/{en,de}/{scene}-{light,dark}.png. */
   screenshotsAvailable: true,
 } as const;

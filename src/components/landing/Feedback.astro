@@ -5,14 +5,14 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const d = t(lang).beta;
+const d = t(lang).feedback;
 ---
 
-<section id="beta" class="wrap">
-  <div class="beta">
+<section id="feedback" class="wrap">
+  <div class="feedback">
     <div class="term" aria-hidden="true">
-      <p><span class="t">09:41:07</span> <span class="o">→</span> <span class="ga">0/0/1</span> GroupValueWrite <span class="v">beta = 1</span></p>
-      <p><span class="t">09:41:07</span> <span class="i">←</span> <span class="ga">0/0/1</span> GroupValueResponse <span class="v">{lang === 'de' ? 'willkommen' : 'welcome'}</span><span class="caret"></span></p>
+      <p><span class="t">09:41:07</span> <span class="o">→</span> <span class="ga">0/0/1</span> GroupValueWrite <span class="v">feedback = 1</span></p>
+      <p><span class="t">09:41:07</span> <span class="i">←</span> <span class="ga">0/0/1</span> GroupValueResponse <span class="v">{lang === 'de' ? 'danke' : 'thanks'}</span><span class="caret"></span></p>
     </div>
     <p class="eyebrow">{d.eyebrow}</p>
     <h2>{d.title}</h2>
@@ -29,7 +29,7 @@ const d = t(lang).beta;
     padding-top: clamp(80px, 12vw, 140px);
   }
 
-  .beta {
+  .feedback {
     position: relative;
     overflow: hidden;
     padding: clamp(32px, 6vw, 72px);

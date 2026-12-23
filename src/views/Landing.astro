@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/landing/Hero.astro';
 import Features from '../components/landing/Features.astro';
 import Plans from '../components/landing/Plans.astro';
-import Beta from '../components/landing/Beta.astro';
+import Feedback from '../components/landing/Feedback.astro';
 import FaqList from '../components/FaqList.astro';
 import { path, t, type Lang } from '../i18n/config';
 
@@ -28,7 +28,7 @@ const d = t(lang);
     <FaqList items={d.faq.items} />
   </section>
 
-  <Beta lang={lang} />
+  <Feedback lang={lang} />
 </Base>
 
 <style>

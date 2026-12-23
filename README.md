@@ -52,7 +52,8 @@ Local check: `npm run build && npx wrangler dev --local`, then `curl -sI -H 'Acc
 
 ## Launch switches (`src/i18n/config.ts`)
 
-- `site.appStoreLive` — `true` shows the App Store button and the Smart App Banner (`app-id=1667641210`).
+The app is live (iOS since December 2026): the hero and header link to the App Store and every page carries the Smart App Banner (`app-id=1667641210`); the pre-launch beta CTA and its switch are gone.
+
 - `site.screenshotsAvailable` — `true` loads real screenshots instead of the placeholders. Files come from `make shots-web` in the app repo: `public/shots/{en,de}/{scene}-{light,dark}.png`, bare iPhone screen (no device, no caption), 660 px wide, 1320×2868 aspect. Scenes: `home` (hero), `monitor`, `project-rooms`, `monitor-filter`, `ga-detail`, `send`, `busmonitor`. Each slot is a `<picture>`: the light page shows `-light`, the dark page `-dark`; the site draws the device frame in CSS (`src/components/ShotSlot.astro`).
 
 ## Placeholders
